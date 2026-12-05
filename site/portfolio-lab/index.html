@@ -868,6 +868,14 @@ header.top{display:none!important}
 /* Under the hood: map title with the Stocks / Industries / Sectors toggle beside it */
 .xtmhr{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap}
 .xtabab{display:none!important}.xabview{display:none}
+/* the stacked layout (iPad portrait / split view, up to 1000px) gets the About tab and flip-up card too */
+@media (min-width:701px) and (max-width:1000px){.xtabab{display:inline-flex!important}
+  .xmh{flex-direction:row;align-items:center;flex-wrap:wrap}.xmh>div:first-child{flex:1 1 auto}.xmhr{width:auto;justify-content:flex-end;gap:10px}
+  .xmhr .xtabs{flex-wrap:nowrap;gap:6px}.xmhr .xtab{border-radius:999px;padding:0 16px;min-height:40px;white-space:nowrap}
+  #xmClose{border-radius:999px;width:40px;height:40px;padding:0}
+  .xabview{display:block;position:absolute;left:0;right:0;z-index:8;padding:20px;box-sizing:border-box;background:var(--panel);overflow:hidden;backface-visibility:hidden}
+  .xabin{height:100%}.xabin>.xcard{max-height:100%;box-sizing:border-box;overflow-y:auto}.xabview .xbasechip{display:none}
+  .xabview .xspark svg{height:160px;min-height:160px}}
 @media (max-width:700px){.xtabab{display:inline-flex!important}
   .xmh{position:relative}.xmh h2{padding-right:56px}#xmClose{position:absolute;top:12px;right:16px}.xmhr{margin-top:11px}
   .xmhr .xtabs{display:flex;flex-wrap:nowrap;width:100%;gap:6px}.xmhr .xtab{flex:1 1 auto;justify-content:center;white-space:nowrap;padding:0 8px;min-height:42px;font-size:14px;gap:6px}.xmhr .xtab svg{display:none}
@@ -2687,6 +2695,8 @@ function xOpenFx(){const el=xSrc();const row=el&&el.closest('tr');document.query
     a=md.animate([{clipPath:from,opacity:.4},{opacity:1,offset:.3},{clipPath:'inset(0px 0px 0px 0px round 16px)',opacity:1}],{duration:680,easing:'cubic-bezier(.2,0,0,1)',fill:'backwards'})}
   a.onfinish=()=>{md.style.willChange=''}}
 const XPHONE=()=>innerWidth<=700;
+/* Under the hood's phone layout (map fills the window, cards pop up, About tab) also runs on the stacked iPad layout */
+const XSTACK=()=>innerWidth<=1000;
 function xCascade(withGrow,noKids){if(XREDUCE.matches||!$('xm').animate||!XM.d)return;const sinceOpen=performance.now()-(XM.openAt||0),d0=Math.max(withGrow?150:40,noKids?0:Math.round(420-sinceOpen));
   const tiles=[...document.querySelectorAll('#xTm .xtile')].filter(el=>!el.closest('.xghost')),step=Math.min(18,600/Math.max(1,tiles.length));
   /* tiles fly in from the map's top-left corner and land, biggest first; small ones move faster.
@@ -3063,7 +3073,7 @@ function renderXI(){const b=$('xmBody');renderXMFoot();xSizeModal();
   if(!xinEq(d)||!['stk','ind','sec'].includes(XM.tmMode))XM.tmMode='stk';
   const fig=xinEq(d)?`<figure class="xtmfig"><div class="xtmh"><div class="xtmhr"><b id="xtmTitle" title="${esc(xinNote())}">${xinTitle()}</b>${xTmToggle()}</div></div><div class="xtm" id="xTm"></div></figure>`:xinAssetsHTML(d);
   xSetGlance('');xSizeModal();
-  b.innerHTML=XPHONE()?`<div class="xtop xin">${fig}</div><div class="xpop" id="xInPop" hidden><div class="xpopwrap"><div class="xpopdock xidock" id="xInDock">${xAboutCard(d)}</div></div></div>`
+  b.innerHTML=XSTACK()?`<div class="xtop xin">${fig}</div><div class="xpop" id="xInPop" hidden><div class="xpopwrap"><div class="xpopdock xidock" id="xInDock">${xAboutCard(d)}</div></div></div>`
     :`<div class="xtop xin">${fig}<div class="xcdock xidock" id="xInDock">${xAboutCard(d)}</div></div>`;
   if(!d.pf&&xinEq(d)&&XGRP[t]===undefined)xGrpLoad(t).then(()=>{if(XM.d===d&&XM.tab==='in'&&!$('xm').hidden)xinFit()});
   $('xInDock').dataset.t='';xMoreSync($('xInDock'));xinFit();xinFitRow();xinPaint();if(XM.sel&&xFind(XM.sel))xinTip(XM.sel,true);
@@ -3321,7 +3331,7 @@ function xinFit(){const dock=$('xInDock'),d=XM.d;if(!dock||!d)return;dock.style.
   meas(xAboutCard(d));if(d.rest)meas(xRestCard(d));d.top.forEach(c=>{if(c.t)meas(xHoldCard({...c,k:'hold'},d.self,true))});if(xinEq(d))['ind','sec'].forEach(m=>xinGroups(d,m).forEach(g=>{if(g.id){const q=xGroup(d,g.id);if(q)meas(xGrpCard(q,d,true))}}));
   dock.innerHTML=html;dock.dataset.t=key;dock.style.minHeight=mx+'px';xinSize(mx)}
 /* the window is as tall as the tallest card needs, and stays that size while clicking around */
-function xinSize(mx){const md=$('xm').querySelector('.xmd'),B=$('xmBody'),row=B&&B.querySelector('.xtop.xin');if(!md||!row||XM.tab!=='in'||XPHONE()||XM.tabAnim)return;
+function xinSize(mx){const md=$('xm').querySelector('.xmd'),B=$('xmBody'),row=B&&B.querySelector('.xtop.xin');if(!md||!row||XM.tab!=='in'||XSTACK()||XM.tabAnim)return;
   const chrome=md.offsetHeight-B.clientHeight,top=row.getBoundingClientRect().top-B.getBoundingClientRect().top+B.scrollTop;
   const need=Math.round(Math.min(innerHeight-24,Math.max(560,chrome+top+mx+60)));const cur=md.offsetHeight;if(cur>=need&&cur-need<40){XM.inH=cur;XM.inSized=true;return}XM.inH=need;
   if(Math.abs(md.offsetHeight-need)>2){md.style.minHeight='';const anim=!XREDUCE.matches&&md.offsetHeight>0&&XM.inSized;if(anim)md.style.transition='height .42s cubic-bezier(.22,.9,.3,1)';md.style.height=need+'px';
@@ -3333,7 +3343,7 @@ function xSquarify(items,x,y,w,h){const out=[];let R={x,y,w,h},row=[],rest=items
   while(rest.length){const len=Math.min(R.w,R.h),it=rest[0];if(!row.length||worst(row.concat([it]),len)<=worst(row,len)){row.push(it);rest.shift()}else{lay(row);row=[]}}
   if(row.length)lay(row);return out}
 /* phone: the map grows to fill the sheet down to the bottom (tapping a tile opens its card as a pop-up, so nothing else needs the room) */
-function xinPhoneH(el){if(!XPHONE()){if(el.style.height)el.style.height='';return}const B=$('xmBody');if(!B)return;
+function xinPhoneH(el){if(!XSTACK()){if(el.style.height)el.style.height='';return}const B=$('xmBody');if(!B)return;
   const br=B.getBoundingClientRect(),cs=getComputedStyle(B),avail=B.clientHeight-parseFloat(cs.paddingBottom);let low=0;
   [...B.children].forEach(c=>{const p=getComputedStyle(c).position;if(!c.offsetParent||p==='absolute'||p==='fixed')return;low=Math.max(low,c.getBoundingClientRect().bottom-br.top+B.scrollTop+parseFloat(getComputedStyle(c).marginBottom||0))});
   if(!low)return;const h=Math.max(300,Math.floor(el.offsetHeight+avail-low));if(Math.abs(h-el.offsetHeight)>1)el.style.height=h+'px'}
