@@ -875,7 +875,14 @@ header.top{display:none!important}
   #xmClose{border-radius:999px;width:40px;height:40px;padding:0}
   .xabview{display:block;position:absolute;left:0;right:0;z-index:8;padding:20px;box-sizing:border-box;background:var(--panel);overflow:hidden;backface-visibility:hidden}
   .xabin{height:100%}.xabin>.xcard{max-height:100%;box-sizing:border-box;overflow-y:auto}.xabview .xbasechip{display:none}
-  .xabview .xspark svg{height:160px;min-height:160px}}
+  .xabview .xspark svg{height:160px;min-height:160px}
+  #xInPop .xpopwrap,.xpop .xpopwrap{max-width:900px}
+  .xsplitw{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 28px;align-items:start}
+  .xcol1,.xcol2{display:flex;flex-direction:column;min-width:0;gap:11px}
+  .xsplit:has(>.xfacex) .xcol2{padding-top:42px}
+  .xpop .xpopwrap{height:auto;max-height:100%}
+  .xsplitw .xfdesc{-webkit-line-clamp:9!important;min-height:0!important}
+  .xsplitw .xspark svg{aspect-ratio:auto!important;height:clamp(110px,calc(100dvh - 380px),220px)!important;min-height:0!important}}
 @media (max-width:700px){.xtabab{display:inline-flex!important}
   .xmh{position:relative}.xmh h2{padding-right:56px}#xmClose{position:absolute;top:12px;right:16px}.xmhr{margin-top:11px}
   .xmhr .xtabs{display:flex;flex-wrap:nowrap;width:100%;gap:6px}.xmhr .xtab{flex:1 1 auto;justify-content:center;white-space:nowrap;padding:0 8px;min-height:42px;font-size:14px;gap:6px}.xmhr .xtab svg{display:none}
@@ -2697,6 +2704,16 @@ function xOpenFx(){const el=xSrc();const row=el&&el.closest('tr');document.query
 const XPHONE=()=>innerWidth<=700;
 /* Under the hood's phone layout (map fills the window, cards pop up, About tab) also runs on the stacked iPad layout */
 const XSTACK=()=>innerWidth<=1000;
+/* On the stacked iPad / unfolded-phone layout (701-1000px) a card is wide but short, so it splits into two
+   columns: with extras after the risk tiles (shapes key, Best Match, Holdings) the chart stays left and those
+   go right; otherwise the name and description sit left and periods, return, chart and risk go right. */
+function xSplit(root){if(!root||!XSTACK()||XPHONE())return;
+  root.querySelectorAll('.xcard:not(.xflipcard),.xface.fr').forEach(c=>{if(c.querySelector(':scope>.xsplitw'))return;
+    const kids=[...c.children],ri=kids.findIndex(k=>k.classList.contains('xrl')),hi=kids.findIndex(k=>k.classList.contains('xch'));if(ri<0||hi<0||hi>ri)return;
+    const extra=kids.slice(ri).some(k=>/\b(xkey|xacts|xbestgo|xbm)\b/.test(k.className)&&getComputedStyle(k).display!=='none');
+    const si=extra?ri:kids.findIndex(k=>k.classList.contains('xseg'));if(si<=hi)return;
+    const w=document.createElement('div'),a=document.createElement('div'),b=document.createElement('div');w.className='xsplitw';a.className='xcol1';b.className='xcol2';
+    kids.slice(hi,si).forEach(k=>a.appendChild(k));kids.slice(si).forEach(k=>b.appendChild(k));w.append(a,b);c.appendChild(w);c.classList.add('xsplit')})}
 function xCascade(withGrow,noKids){if(XREDUCE.matches||!$('xm').animate||!XM.d)return;const sinceOpen=performance.now()-(XM.openAt||0),d0=Math.max(withGrow?150:40,noKids?0:Math.round(420-sinceOpen));
   const tiles=[...document.querySelectorAll('#xTm .xtile')].filter(el=>!el.closest('.xghost')),step=Math.min(18,600/Math.max(1,tiles.length));
   /* tiles fly in from the map's top-left corner and land, biggest first; small ones move faster.
@@ -2875,7 +2892,7 @@ document.addEventListener('mouseout',e=>{if(!e.target.closest||XTOUCH)return;con
 /* open on the period picked on the main page (5Y/10Y and custom days map to the closest range we have) */
 function xStartRng(){const sel=S.b&&S.b.sel;if(!sel)return;let k=sel.p&&XRWORD[sel.p]?sel.p:sel.p==='5Y'||sel.p==='10Y'?'3Y':null;
   if(!k&&sel.d){const d=+sel.d;k=d<=45?'1M':d<=135?'3M':d<=270?'6M':d<=730?'1Y':'3Y'}if(k){XM.rng=k;XM.rngSet=1}}
-function xSetRange(k){XM.rng=k;XM.rngSet=1;XM.rngUser=k;{const L=$('xAbView');if(L&&XM.about){const d=XM.ins||XM.d,old=[...L.querySelectorAll('.xspark polyline')].map(p=>p.getAttribute('points'));if(d){L.querySelector('.xabin').innerHTML=xAboutCard(d);const c=L.querySelector('.xcard');if(c)xDescFill(c);xMoreSync(L);const gl=[];L.querySelectorAll('.xspark polyline').forEach((p,i)=>{if(old[i])gl.push({p,from:old[i]})});if(gl.length&&!XREDUCE.matches)xGlidePolys(gl,460)}}}document.querySelectorAll('.xbk-body').forEach(body=>{if(body._d&&body.offsetParent)xTmPaint(body,body.dataset.mode||'ind')});const d=XM.d;if(!d)return;
+function xSetRange(k){XM.rng=k;XM.rngSet=1;XM.rngUser=k;{const L=$('xAbView');if(L&&XM.about){const d=XM.ins||XM.d,old=[...L.querySelectorAll('.xspark polyline')].map(p=>p.getAttribute('points'));if(d){L.querySelector('.xabin').innerHTML=xAboutCard(d);xSplit(L);const c=L.querySelector('.xcard');if(c)xDescFill(c);xMoreSync(L);const gl=[];L.querySelectorAll('.xspark polyline').forEach((p,i)=>{if(old[i])gl.push({p,from:old[i]})});if(gl.length&&!XREDUCE.matches)xGlidePolys(gl,460)}}}document.querySelectorAll('.xbk-body').forEach(body=>{if(body._d&&body.offsetParent)xTmPaint(body,body.dataset.mode||'ind')});const d=XM.d;if(!d)return;
   /* redraw each line chart at the height it already has, so nothing jumps while periods are clicked through */
   const gl=[];document.querySelectorAll('#xmBody .xspark').forEach(box=>{if(XM.tab==='in'&&box.closest('#xInDock'))return;const c=xFind(box.dataset.xsp);if(!c)return;const col=box.closest('.xcard').style.getPropertyValue('--xc'),sv=box.querySelector('svg'),h=sv&&sv.style.height,olds=[...box.querySelectorAll('polyline')].map(p=>p.getAttribute('points')),par=box.parentNode,nx=box.nextSibling;let html=xSpark(c,d.self,col,c.t);if(h)html=html.replace('<svg ','<svg style="height:'+h+'" ');box.outerHTML=html;const nb=nx?nx.previousSibling:par.lastElementChild;if(nb&&nb.querySelectorAll&&!XREDUCE.matches)[...nb.querySelectorAll('polyline')].forEach((p,i)=>{if(olds[i])gl.push({p,from:olds[i]})})});if(gl.length)xGlidePolys(gl,460);
   document.querySelectorAll('#xmBody [data-xrng]').forEach(b=>{const on=b.dataset.xrng===k;b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on)});{const w=document.querySelector('#xmBody .xgwrap');if(w&&w._h0&&!XGMINI())xgPaint(w,XG.cur);if(w&&XGMINI())setTimeout(()=>xgSync(true),0)}
@@ -2919,7 +2936,7 @@ function xChartTip(t,on){if(!on&&XM.sel){t=XM.sel;on=true}
   const ptS=k=>k?`#xmBody .xfig .xpt[data-xt="${CSS.escape(k.split('|')[0])}"]`:'';
   if(!dock||!leg||!p){if(wdock&&!wdock.hidden){wdock.hidden=true;wdock.innerHTML='';wdock.dataset.t='';wdock._drawn=null}if(pop&&!pop.hidden){xPopOut(pop,xSrcRect(pop.dataset.src));pop.hidden=true;if(pdock){pdock.innerHTML='';pdock.dataset.t='';pdock._drawn=null}}if(leg)leg.classList.remove('showcard');xMatchH();return xTipBase(t,on)}
   xTipBase(t,false);if(svg){svg.querySelector('.xdots').classList.toggle('xfade',!rest);svg.querySelectorAll('.xpt').forEach(g=>g.classList.toggle('on',!rest&&g.dataset.xt===t))}
-  const dk=t+(rest?'|rest':''),wasT=dock.dataset.t,wasHid=mob?pop.hidden:wdock.hidden;let chg=false;if(dock.dataset.t!==dk){chg=true;XM.restKey=p.k==='self'&&XM.tab==='alt';dock.innerHTML=p.k==='self'?xSelfCard(XM.d.self):xCard(p,XM.d.self,p.k,true);XM.restKey=false;dock.dataset.t=dk}dock.firstElementChild.classList.toggle('hl',XM.sel===t);if(mob)pop.hidden=false;else{wdock.hidden=false;leg.classList.add('showcard')}
+  const dk=t+(rest?'|rest':''),wasT=dock.dataset.t,wasHid=mob?pop.hidden:wdock.hidden;let chg=false;if(dock.dataset.t!==dk){chg=true;XM.restKey=p.k==='self'&&XM.tab==='alt';dock.innerHTML=p.k==='self'?xSelfCard(XM.d.self):xCard(p,XM.d.self,p.k,true);XM.restKey=false;dock.dataset.t=dk;if(mob)xSplit(dock)}dock.firstElementChild.classList.toggle('hl',XM.sel===t);if(mob)pop.hidden=false;else{wdock.hidden=false;leg.classList.add('showcard')}
   {const clk=XM.sel===t&&dock._selDrawn!==t;if(XM.sel!==t)dock._selDrawn=null;if(chg||clk)xDrawCard(dock,dk,mob&&wasHid?260:80,clk);if(clk)dock._selDrawn=t}
   if(mob){const sel=XM.popSrc||ptS(dk);XM.popSrc=null;if(wasHid||chg)pop.dataset.src=sel;if(wasHid&&!XREDUCE.matches&&pop.animate){pop.animate([{opacity:0},{opacity:1}],{duration:200,easing:'ease-out'});xGrowIn(dock.firstElementChild,xSrcRect(sel))}}else if(!mob&&chg&&wasT&&!wasHid)xSwapIn(dock.firstElementChild);renderXMButtons();xDescFill(dock.firstElementChild);xMoreSync(dock);xMatchH();if(!mob&&XM.sel===t)xGrowModal()}
 /* the card and the chart box share one height */
@@ -3250,7 +3267,7 @@ function xAboutView(on,next){const md=$('xm').querySelector('.xmd'),B=$('xmBody'
   if(on){if(XM.about||!XM.t)return;const d=XM.ins||XM.d;if(!d){if(!XM.errI)xinLoad(XM.t).then(x=>{XM.ins=XM.ins||x;xAboutView(true)}).catch(()=>{});return}
     if(XM.sel){const t=XM.sel;XM.sel=null;XM.tab==='in'?xinTip(t,false):xChartTip(t,false)}
     if(!L){L=document.createElement('div');L.id='xAbView';L.className='xabview';md.appendChild(L)}
-    L.style.top=B.offsetTop+'px';L.style.height=B.offsetHeight+'px';L.innerHTML=`<div class="xabin">${xAboutCard(d)}</div>`;
+    L.style.top=B.offsetTop+'px';L.style.height=B.offsetHeight+'px';L.innerHTML=`<div class="xabin">${xAboutCard(d)}</div>`;xSplit(L);
     const card=L.querySelector('.xcard');if(card)xDescFill(card);xMoreSync(L);XM.about=true;xHead();
     if(fast){B.style.visibility='hidden';return}
     B.animate([{transform:P+'rotateX(0deg)'},{transform:P+'rotateX(90deg)'}],{duration:230,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}).onfinish=function(){B.style.visibility='hidden';this.cancel()};
@@ -3318,7 +3335,7 @@ function xinTip(t,on){const dock=$('xInDock'),d=XM.d;if(!dock||!d)return;const s
   const tm=$('xTm');if(tm){tm.classList.toggle('fade',!!show);tm.querySelectorAll('.xtile[data-ht]').forEach(x=>x.classList.toggle('on',x.dataset.ht===show))}
   const c=show?xFind(show):null,key=c?show+(XM.sel===show?'*':''):'';if(dock.dataset.t===key)return;
   const tlS=k=>k?`#xTm>.xtile[data-ht="${CSS.escape(k.replace(/\*$/,''))}"]`:'',pop0=$('xInPop'),prevK=dock.dataset.t;if(pop0&&!pop0.hidden&&!c)xPopOut(pop0,xSrcRect(pop0.dataset.src||tlS(prevK)));
-  dock.innerHTML=c?(c.k==='rest'?xRestCard(d):c.k==='grp'?xGrpCard(c,d):xHoldCard(c,d.self)):xAboutCard(d);dock.dataset.t=key;xDrawCard(dock,key.replace(/\*$/,''),$('xInPop')&&c?260:80,key.endsWith('*'));
+  dock.innerHTML=c?(c.k==='rest'?xRestCard(d):c.k==='grp'?xGrpCard(c,d):xHoldCard(c,d.self)):xAboutCard(d);dock.dataset.t=key;if($('xInPop'))xSplit(dock);xDrawCard(dock,key.replace(/\*$/,''),$('xInPop')&&c?260:80,key.endsWith('*'));
   const pop=$('xInPop');if(pop){if(c&&dock.firstElementChild)dock.firstElementChild.insertAdjacentHTML('afterbegin',xFaceX());const was=pop.hidden;pop.hidden=!c;
     if(c)pop.dataset.src=tlS(show);if(c&&was&&!XREDUCE.matches&&pop.animate){pop.animate([{opacity:0},{opacity:1}],{duration:200,easing:'ease-out'});xGrowIn(dock.firstElementChild,xSrcRect(tlS(show)))}}
   else if(prevK!==undefined&&prevK!=='~'&&!XM.tabAnim)xSwapIn(dock.firstElementChild);
