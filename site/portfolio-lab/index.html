@@ -7,7 +7,7 @@
 <title>Portfolio Lab</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root{
   --bg:#E9E4D8;--panel:#FFFDF8;--panel2:#F6F3EC;--pill:#ECE8DE;--line:#D2C9B8;--line2:#EEE9DE;--panelShadow:0 1px 2px rgba(28,27,24,.06),0 8px 24px -10px rgba(28,27,24,.18);
@@ -882,7 +882,50 @@ header.top{display:none!important}
   .xsplit:has(>.xfacex) .xcol2{padding-top:42px}
   .xpop .xpopwrap{height:auto;max-height:100%}
   .xsplitw .xfdesc{-webkit-line-clamp:9!important;min-height:0!important}
-  .xsplitw .xspark svg{aspect-ratio:auto!important;height:clamp(110px,calc(100dvh - 380px),220px)!important;min-height:0!important}}
+  .xsplitw .xspark svg{aspect-ratio:auto!important;height:clamp(110px,calc(100dvh - 380px),220px)!important;min-height:0!important}
+  /* foldable / small tablet: the pop-up cards read like a weather app (big number, plain-word tiles with a meter) */
+  #xInPop .xpopwrap:has(.xfc),.xpop .xpopwrap:has(.xfc){max-width:980px;height:auto}
+  #xInPop .xpopdock .xcard.xfc,.xpop .xpopdock .xflipcard:has(.xfc){height:min(calc(100dvh - 28px),640px);max-height:none;overflow:hidden}
+  .xabin>.xcard.xfc{height:min(100%,640px);overflow:hidden}
+  .xcard.xfc,.xface.fr.xfc{display:flex;flex-direction:column;padding:12px;gap:0;background:var(--panel);box-sizing:border-box;overflow:hidden}
+  .xface.fr.xfc{height:100%}
+  .xfcg{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(250px,31%) minmax(0,1fr);gap:10px}
+  .xfcl,.xfcr{display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0}
+  .xfct{background:var(--panel2);border-radius:18px;padding:14px 16px;min-width:0;box-sizing:border-box}
+  .xfc .xch{padding-right:0!important}.xfc .xmore,.xfc .xrl,.xfc .xgoalt,.xfc .xhero .u+.xpill{display:none!important}
+  .xfch .xhero{margin:10px 0 0;gap:6px;flex-wrap:nowrap}
+  .xfch .xhero b{font-family:"IBM Plex Sans",sans-serif;font-weight:300;font-size:clamp(46px,6.2vw,64px);letter-spacing:-.04em;line-height:1}
+  .xfch .xhero .u{font-size:13px}
+  .xfcw{font-size:16px;font-weight:600;margin-top:6px}
+  .xfch>.xpill{display:inline-flex;margin-top:8px}
+  .xfch .xbdg{margin-top:10px}
+  .xfca{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+  .xfca .xfdesc{display:block!important;-webkit-line-clamp:unset!important;flex:0 1 auto;min-height:48px!important;max-height:none!important;overflow-y:auto;margin:0}
+  .xfca>:not(.xfdesc){flex:0 0 auto}.xfca .xacts{margin-top:auto}
+  .xfcc{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:8px}
+  .xfchd{display:flex;align-items:center;gap:10px;min-height:36px}
+  .xfchd>span{flex:1;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .xfc:has(>.xfacex) .xfchd{padding-right:40px}
+  .xfchd .xseg{flex:0 1 330px;margin:0}
+  .xfcc .xspark,.xidock .xcard.xfc .xfcc .xspark{flex:1 1 auto!important;min-height:0!important;max-height:none!important;height:auto!important;display:flex;flex-direction:column}
+  .xfcc .xspark svg,.xidock .xcard.xfc .xfcc .xspark svg{flex:1 1 auto;height:auto!important;min-height:0!important;aspect-ratio:auto!important;width:100%}
+  #xPopDock .xcard .xfc .xfcc .xspark,#xPopDock .xcard.xfc .xfcc .xspark{flex:1 1 auto!important;height:auto!important;min-height:0!important}
+  #xPopDock .xcard .xfc .xfcc .xspark svg,#xPopDock .xcard.xfc .xfcc .xspark svg{flex:1 1 auto!important;height:auto!important;min-height:0!important}
+  .xfca .xacts{gap:8px}.xfca .xacts .btn,.xfca .xacts button{min-width:0}
+  .xfc .xrisk{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-columns:none;gap:10px}
+  .xfc .xrk{background:var(--panel2);border-radius:18px;padding:12px 14px;gap:0}
+  .xfc .xrk .xfl{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .xfc .xrk .xfv{display:flex;align-items:baseline;gap:6px;margin-top:4px;white-space:nowrap}
+  .xfc .xrk .xfv b{font-family:"IBM Plex Sans",sans-serif;font-weight:300;font-size:26px;letter-spacing:-.02em}
+  .xfc .xrk .xfv em{font-style:normal;font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+  .xfc .xrk>i{display:none}
+  .xfg{position:relative;height:24px;margin-top:6px}
+  .xfg .tr{position:absolute;left:0;right:0;top:4px;height:6px;border-radius:3px;background:var(--line)}
+  .xfg .fl{position:absolute;left:0;top:4px;height:6px;border-radius:3px}
+  .xfg .sp{position:absolute;top:0;width:2px;height:14px;margin-left:-1px;background:var(--ink)}
+  .xfg .sl{position:absolute;top:15px;font-size:10px;color:var(--muted);transform:translateX(-50%);white-space:nowrap}
+  .xfg .me{position:absolute;top:0;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px var(--panel2)}
+  .xfcap{font-size:12.5px;line-height:1.35;color:var(--ink2);margin-top:2px}}
 @media (max-width:700px){.xtabab{display:inline-flex!important}
   .xmh{position:relative}.xmh h2{padding-right:56px}#xmClose{position:absolute;top:12px;right:16px}.xmhr{margin-top:11px}
   .xmhr .xtabs{display:flex;flex-wrap:nowrap;width:100%;gap:6px}.xmhr .xtab{flex:1 1 auto;justify-content:center;white-space:nowrap;padding:0 8px;min-height:42px;font-size:14px;gap:6px}.xmhr .xtab svg{display:none}
@@ -2707,8 +2750,31 @@ const XSTACK=()=>innerWidth<=1000;
 /* On the stacked iPad / unfolded-phone layout (701-1000px) a card is wide but short, so it splits into two
    columns: with extras after the risk tiles (shapes key, Best Match, Holdings) the chart stays left and those
    go right; otherwise the name and description sit left and periods, return, chart and risk go right. */
+/* foldable / small tablet: cards with a chart become a weather-style board (see the .xfc rules) */
+const XFNUM=t=>{const v=parseFloat(String(t||'').replace(/−/g,'-').replace(/[^0-9.+-]/g,''));return isFinite(v)?v:null};
+const XFLAB={Volatility:['Bumpiness','volatility'],Sharpe:['Paid for the ride','Sharpe'],'Max DD':['Deepest dip','from a high'],Fee:['Cost to own','a year']};
+function xFcWord(r){return r==null?'':r>=10?'Strong run':r>=3?'Steady climb':r>-3?'Holding flat':r>-10?'Bumpy patch':'Rough stretch'}
+function xFcDeco(c){const g=c.querySelector(':scope>.xfcg');if(!g)return;const h=g.querySelector('.xfch'),hr=h&&h.querySelector('.xhero');
+  if(h){h.querySelectorAll(':scope>.xpill,:scope>.xfcw').forEach(x=>x.remove());if(hr){const w=document.createElement('div');w.className='xfcw';w.textContent=xFcWord(XFNUM(hr.querySelector('b')&&hr.querySelector('b').textContent));hr.after(w);const p=hr.querySelector('.xpill');if(p)w.after(p)}}
+  const lb=c.querySelector('.xrl'),m=lb&&/vs (\S+)/.exec(lb.textContent),B=m?m[1]:null,pc=v=>Math.max(0,Math.min(100,v*100)).toFixed(1)+'%';
+  c.querySelectorAll('.xrisk .xrk:not(.xfd)').forEach(k=>{const sp=k.querySelector(':scope>span'),b=k.querySelector(':scope>b'),i=k.querySelector(':scope>i');if(!sp||!b)return;const key=sp.textContent.trim(),L=XFLAB[key];if(!L)return;
+    const v=XFNUM(b.textContent),d=i?XFNUM(i.textContent):null,s=v!=null&&d!=null&&B?v-d:null;k.classList.add('xfd');
+    let g2='',cap='';const mk=(pos,grad,fill)=>`<div class="xfg" aria-hidden="true"><i class="tr"${grad?` style="background:${grad}"`:''}></i>${fill?`<i class="fl" style="width:${pc(pos)};background:${fill}"></i>`:''}${s!=null?`<i class="sp" style="left:${pc(fill?Math.abs(s)/(key==='Fee'?1:50):key==='Sharpe'?(s+1)/3:s/50)}"></i><i class="sl" style="left:${pc(fill?Math.abs(s)/(key==='Fee'?1:50):key==='Sharpe'?(s+1)/3:s/50)}">${esc(B)}</i>`:''}${fill?'':`<i class="me" style="left:${pc(pos)}"></i>`}</div>`;
+    if(v!=null){if(key==='Volatility'){g2=mk(v/50,'linear-gradient(90deg,var(--pos),#E8B25E 55%,#E8936A)');const r=s?v/s:null;cap=r!=null?(r>=1.4?`About ${r<2?r.toFixed(1):Math.round(r)}× as bumpy as ${B}`:r<=.75?`Calmer than ${B}`:`Close to ${B}`):v<12?'A calm ride':v<20?'A typical ride':v<30?'A bumpy ride':'A wild ride'}
+      else if(key==='Sharpe'){g2=mk((v+1)/3,'linear-gradient(90deg,#E8936A,#E8B25E 45%,var(--pos))');cap=v<0?'Took the risk, lost money':s!=null&&v>s+.1?`More reward per bump than ${B}`:s!=null&&v<s-.1?`Less reward per bump than ${B}`:v<.5?'Thin reward for the risk':v<1?'Fair reward for the risk':'Strong reward for the risk'}
+      else if(key==='Max DD'){g2=mk(Math.abs(v)/50,'','#E8936A');cap=s!=null?`${B}'s worst was ${xu(s/100)}`:'Worst drop from a high'}
+      else if(key==='Fee'){g2=mk(v,'','#E8B25E');cap=`$${Math.round(v*100)} a year per $10k`+(s!=null?`, vs $${Math.round(s*100)}`:'')}}
+    sp.className='xfl';sp.textContent=L[0];const fv=document.createElement('div');fv.className='xfv';b.before(fv);fv.append(b);const em=document.createElement('em');em.textContent=L[1];fv.append(em);
+    k.insertAdjacentHTML('beforeend',g2+(cap?`<div class="xfcap">${esc(cap)}</div>`:''))})}
+function xFc(c){if(c.querySelector(':scope>.xfcg'))return xFcDeco(c),true;const q=s=>c.querySelector(':scope>'+s),ch=q('.xch'),sp=q('.xspark');if(!ch||!sp)return false;
+  const el=(cl,...k)=>{const e=document.createElement('div');e.className=cl;k.forEach(x=>x&&e.append(x));return e};
+  const skip=new Set([ch,sp,q('.xbdg'),q('.xhero'),q('.xseg'),q('.xrisk'),q('.xfdesc'),q('.xfacex')]);
+  const hd=el('xfchd');const lab=document.createElement('span');lab.textContent='How it moved';hd.append(lab);if(q('.xseg'))hd.append(q('.xseg'));
+  const rest=[...c.children].filter(k=>!skip.has(k));
+  const L=el('xfcl',el('xfct xfch',ch,q('.xbdg'),q('.xhero')),el('xfct xfca',q('.xfdesc'),...rest)),R=el('xfcr',el('xfct xfcc',hd,sp),q('.xrisk'));
+  c.append(el('xfcg',L,R));c.classList.add('xfc');xFcDeco(c);return true}
 function xSplit(root){if(!root||!XSTACK()||XPHONE())return;
-  root.querySelectorAll('.xcard:not(.xflipcard),.xface.fr').forEach(c=>{if(c.querySelector(':scope>.xsplitw'))return;
+  root.querySelectorAll('.xcard:not(.xflipcard),.xface.fr').forEach(c=>{if(c.querySelector(':scope>.xsplitw')||xFc(c))return;
     const kids=[...c.children],ri=kids.findIndex(k=>k.classList.contains('xrl')),hi=kids.findIndex(k=>k.classList.contains('xch'));if(ri<0||hi<0||hi>ri)return;
     const extra=kids.slice(ri).some(k=>/\b(xkey|xacts|xbestgo|xbm)\b/.test(k.className)&&getComputedStyle(k).display!=='none');
     const si=extra?ri:kids.findIndex(k=>k.classList.contains('xseg'));if(si<=hi)return;
@@ -2897,6 +2963,7 @@ function xSetRange(k){XM.rng=k;XM.rngSet=1;XM.rngUser=k;{const L=$('xAbView');if
   const gl=[];document.querySelectorAll('#xmBody .xspark').forEach(box=>{if(XM.tab==='in'&&box.closest('#xInDock'))return;const c=xFind(box.dataset.xsp);if(!c)return;const col=box.closest('.xcard').style.getPropertyValue('--xc'),sv=box.querySelector('svg'),h=sv&&sv.style.height,olds=[...box.querySelectorAll('polyline')].map(p=>p.getAttribute('points')),par=box.parentNode,nx=box.nextSibling;let html=xSpark(c,d.self,col,c.t);if(h)html=html.replace('<svg ','<svg style="height:'+h+'" ');box.outerHTML=html;const nb=nx?nx.previousSibling:par.lastElementChild;if(nb&&nb.querySelectorAll&&!XREDUCE.matches)[...nb.querySelectorAll('polyline')].forEach((p,i)=>{if(olds[i])gl.push({p,from:olds[i]})})});if(gl.length)xGlidePolys(gl,460);
   document.querySelectorAll('#xmBody [data-xrng]').forEach(b=>{const on=b.dataset.xrng===k;b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on)});{const w=document.querySelector('#xmBody .xgwrap');if(w&&w._h0&&!XGMINI())xgPaint(w,XG.cur);if(w&&XGMINI())setTimeout(()=>xgSync(true),0)}
   document.querySelectorAll('#xmBody .xcard').forEach(card=>{const c=xFind(card.dataset.xc);const rk=card.querySelector('.xrisk'),lb=card.querySelector('.xrlr'),hr=card.querySelector('.xhero');if(c&&rk)rk.innerHTML=xRiskTiles(c,d.self,XM.tab==='alt');if(lb)lb.textContent=`Risk vs ${d.self.t} · ${xRngLbl()}`;if(c&&hr&&['self','same','div','mom','own'].includes(c.k))hr.outerHTML=xHero(c,d.self,c.k)});
+  document.querySelectorAll('.xfc').forEach(xFcDeco);
   {const T=$('xCmp');if(T){T.innerHTML=xCmpTable();renderXMButtons()}}
   const rs=xRisk(d.self),gs=$('xgSh'),gd=$('xgDd');if(gs)gs.innerHTML=`<span>Sharpe</span><b>${rs.sh==null?'—':rs.sh.toFixed(2)}</b>`;if(gd)gd.innerHTML=`<span>Max DD</span><b>${xu(rs.dd)}</b>`;if(XM.tab!=='in'){xMatchH();xFitNow()}if(XM.tab==='in'){const tm=$('xTm');tm?xTmMorph(tm,'.xtile',()=>xinPaint()):xinPaint();const dk=$('xInDock');if(dk){const olds=[...dk.querySelectorAll('.xspark polyline')].map(p=>p.getAttribute('points'));dk.dataset.t='~';XM.noReveal=1;try{xinTip(null,false)}finally{XM.noReveal=0}if(olds.length&&!XREDUCE.matches){const gl=[];dk.querySelectorAll('.xspark polyline').forEach((p,i)=>{if(olds[i])gl.push({p,from:olds[i]})});if(gl.length)xGlidePolys(gl,460)}}const ti=$('xtmTitle');if(ti)ti.title=xinNote()}}
 /* return vs volatility dot chart */
