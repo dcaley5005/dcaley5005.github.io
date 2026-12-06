@@ -925,7 +925,9 @@ header.top{display:none!important}
   .xfg .sp{position:absolute;top:0;width:2px;height:14px;margin-left:-1px;background:var(--ink)}
   .xfg .sl{position:absolute;top:15px;font-size:10px;color:var(--muted);transform:translateX(-50%);white-space:nowrap}
   .xfg .me{position:absolute;top:0;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px var(--panel2)}
-  .xfcap{font-size:12.5px;line-height:1.35;color:var(--ink2);margin-top:2px}}
+  .xfcap{font-size:12.5px;line-height:1.35;color:var(--ink2);margin-top:2px;white-space:normal;overflow-wrap:anywhere}
+  .xfc .xrk{overflow:hidden}.xfch .xhero .u{white-space:nowrap}
+  .xfca .xacts .xic{width:28px!important;height:28px!important;border-radius:8px}.xfca .xacts .xic svg{width:16px;height:16px}}
 @media (max-width:700px){.xtabab{display:inline-flex!important}
   .xmh{position:relative}.xmh h2{padding-right:56px}#xmClose{position:absolute;top:12px;right:16px}.xmhr{margin-top:11px}
   .xmhr .xtabs{display:flex;flex-wrap:nowrap;width:100%;gap:6px}.xmhr .xtab{flex:1 1 auto;justify-content:center;white-space:nowrap;padding:0 8px;min-height:42px;font-size:14px;gap:6px}.xmhr .xtab svg{display:none}
@@ -2690,16 +2692,19 @@ function xSrcRect(sel){const el=sel&&document.querySelector(sel);if(!el)return n
 /* zoom between a small source (a tile, a dot, the Best Match button) and a card: the card starts scaled and
    clipped to the source's shape and place, then opens to full size. The reverse plays on close. */
 function xZoomKF(card,src){const d=card.getBoundingClientRect();if(!d.width||!d.height||!src)return null;
+  /* the weather-style board is too big to clip-animate smoothly on a phone: it scales up out of the source and fades in (transform and opacity only) */
+  if(card.querySelector('.xfcg')){const k=Math.min(.6,Math.max(src.width/d.width,src.height/d.height,.12)),tx=src.left+src.width/2-d.left-d.width*k/2,ty=src.top+src.height/2-d.top-d.height*k/2;
+    return [{transform:`translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${k.toFixed(4)})`,opacity:0},{transform:'none',opacity:1}]}
   const sw=Math.max(src.width,24),sh=Math.max(src.height,24),ar=sw/sh;let cw=d.width,ch=cw/ar;if(ch>d.height){ch=d.height;cw=ch*ar}
   const x0=(d.width-cw)/2,y0=0,k=sw/cw,cx=src.left+src.width/2-sw/2,cy=src.top+src.height/2-sh/2;
   const from={transform:`translate(${(cx-d.left-x0*k).toFixed(1)}px,${(cy-d.top-y0*k).toFixed(1)}px) scale(${k.toFixed(4)})`,clipPath:`inset(${y0}px ${(d.width-x0-cw).toFixed(1)}px ${(d.height-y0-ch).toFixed(1)}px ${x0.toFixed(1)}px round ${(8/k).toFixed(1)}px)`};
   return [from,{transform:'none',clipPath:'inset(0px 0px 0px 0px round 14px)'}]}
 function xGrowIn(el,src,dur){if(!el||!el.animate||XREDUCE.matches)return;const kf=xZoomKF(el,src);
-  if(kf){el.style.transformOrigin='0 0';const a=el.animate([{...kf[0],opacity:.85},{opacity:1,offset:.25},kf[1]],{duration:dur||460,easing:'cubic-bezier(.2,0,0,1)'});a.onfinish=a.oncancel=()=>{el.style.transformOrigin=''};return a}
+  if(kf){el.style.transformOrigin='0 0';const a=el.animate([{opacity:.85,...kf[0]},{opacity:1,offset:.25},kf[1]],{duration:dur||460,easing:'cubic-bezier(.2,0,0,1)'});a.onfinish=a.oncancel=()=>{el.style.transformOrigin=''};return a}
   return el.animate([{opacity:0,transform:'translateY(24px) scale(.97)'},{opacity:1,transform:'none'}],{duration:320,easing:XEASE.dec})}
 function xPopOut(pop,src){if(!pop||pop.hidden||!pop.animate||XREDUCE.matches)return;const g=pop.cloneNode(true);g.setAttribute('aria-hidden','true');g.style.pointerEvents='none';pop.after(g);
   const card=g.querySelector('.xcard')||g.querySelector('.xpopdock'),kf=card&&xZoomKF(card,src);
-  if(kf){card.style.transformOrigin='0 0';card.animate([kf[1],{opacity:1,offset:.75},{...kf[0],opacity:.4}],{duration:340,easing:'cubic-bezier(.3,0,.2,1)',fill:'forwards'})}
+  if(kf){card.style.transformOrigin='0 0';card.animate([kf[1],{opacity:1,offset:.75},{opacity:.4,...kf[0]}],{duration:340,easing:'cubic-bezier(.3,0,.2,1)',fill:'forwards'})}
   else if(card)card.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(24px) scale(.97)'}],{duration:240,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});
   const a=g.animate([{opacity:1},{opacity:1,offset:.6},{opacity:0}],{duration:kf?340:240,easing:'ease-in',fill:'forwards'});a.onfinish=()=>g.remove();setTimeout(()=>g.remove(),700)}
 /* a docked card that changes settles in instead of snapping */
@@ -2763,7 +2768,7 @@ function xFcDeco(c){const g=c.querySelector(':scope>.xfcg');if(!g)return;const h
     if(v!=null){if(key==='Volatility'){g2=mk(v/50,'linear-gradient(90deg,var(--pos),#E8B25E 55%,#E8936A)');const r=s?v/s:null;cap=r!=null?(r>=1.4?`About ${r<2?r.toFixed(1):Math.round(r)}× as bumpy as ${B}`:r<=.75?`Calmer than ${B}`:`Close to ${B}`):v<12?'A calm ride':v<20?'A typical ride':v<30?'A bumpy ride':'A wild ride'}
       else if(key==='Sharpe'){g2=mk((v+1)/3,'linear-gradient(90deg,#E8936A,#E8B25E 45%,var(--pos))');cap=v<0?'Took the risk, lost money':s!=null&&v>s+.1?`More reward per bump than ${B}`:s!=null&&v<s-.1?`Less reward per bump than ${B}`:v<.5?'Thin reward for the risk':v<1?'Fair reward for the risk':'Strong reward for the risk'}
       else if(key==='Max DD'){g2=mk(Math.abs(v)/50,'','#E8936A');cap=s!=null?`${B}'s worst was ${xu(s/100)}`:'Worst drop from a high'}
-      else if(key==='Fee'){g2=mk(v,'','#E8B25E');cap=`$${Math.round(v*100)} a year per $10k`+(s!=null?`, vs $${Math.round(s*100)}`:'')}}
+      else if(key==='Fee'){g2=mk(v,'','#E8B25E');cap=`$${Math.round(v*100)} a year per $10k`+(s!=null?` (${B} $${Math.round(s*100)})`:'')}}
     sp.className='xfl';sp.textContent=L[0];const fv=document.createElement('div');fv.className='xfv';b.before(fv);fv.append(b);const em=document.createElement('em');em.textContent=L[1];fv.append(em);
     k.insertAdjacentHTML('beforeend',g2+(cap?`<div class="xfcap">${esc(cap)}</div>`:''))})}
 function xFc(c){if(c.querySelector(':scope>.xfcg'))return xFcDeco(c),true;const q=s=>c.querySelector(':scope>'+s),ch=q('.xch'),sp=q('.xspark');if(!ch||!sp)return false;
