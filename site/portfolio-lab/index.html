@@ -7,7 +7,7 @@
 <title>Portfolio Lab</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root{
   --bg:#E9E4D8;--panel:#FFFDF8;--panel2:#F6F3EC;--pill:#ECE8DE;--line:#D2C9B8;--line2:#EEE9DE;--panelShadow:0 1px 2px rgba(28,27,24,.06),0 8px 24px -10px rgba(28,27,24,.18);
@@ -868,6 +868,66 @@ header.top{display:none!important}
 /* Under the hood: map title with the Stocks / Industries / Sectors toggle beside it */
 .xtmhr{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap}
 .xtabab{display:none!important}.xabview{display:none}
+/* the stacked layout (iPad portrait / split view, up to 1000px) gets the About tab and flip-up card too */
+@media (min-width:701px) and (max-width:1000px){.xtabab{display:inline-flex!important}
+  .xmh{flex-direction:row;align-items:center;flex-wrap:wrap}.xmh>div:first-child{flex:1 1 auto}.xmhr{width:auto;justify-content:flex-end;gap:10px}
+  .xmhr .xtabs{flex-wrap:nowrap;gap:6px}.xmhr .xtab{border-radius:999px;padding:0 16px;min-height:40px;white-space:nowrap}
+  #xmClose{border-radius:999px;width:40px;height:40px;padding:0}
+  .xabview{display:block;position:absolute;left:0;right:0;z-index:8;padding:20px;box-sizing:border-box;background:var(--panel);overflow:hidden;backface-visibility:hidden}
+  .xabin{height:100%}.xabin>.xcard{max-height:100%;box-sizing:border-box;overflow-y:auto}.xabview .xbasechip{display:none}
+  .xabview .xspark svg{height:160px;min-height:160px}
+  #xInPop .xpopwrap,.xpop .xpopwrap{max-width:900px}
+  .xsplitw{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 28px;align-items:start}
+  .xcol1,.xcol2{display:flex;flex-direction:column;min-width:0;gap:11px}
+  .xsplit:has(>.xfacex) .xcol2{padding-top:42px}
+  .xpop .xpopwrap{height:auto;max-height:100%}
+  .xsplitw .xfdesc{-webkit-line-clamp:9!important;min-height:0!important}
+  .xsplitw .xspark svg{aspect-ratio:auto!important;height:clamp(110px,calc(100dvh - 380px),220px)!important;min-height:0!important}
+  /* foldable / small tablet: the pop-up cards read like a weather app (big number, plain-word tiles with a meter) */
+  #xInPop .xpopwrap:has(.xfc),.xpop .xpopwrap:has(.xfc){max-width:980px;height:auto}
+  #xInPop .xpopdock .xcard.xfc,.xpop .xpopdock .xflipcard:has(.xfc){height:min(calc(100dvh - 28px),640px);max-height:none;overflow:hidden}
+  .xabin>.xcard.xfc{height:min(100%,640px);overflow:hidden}
+  .xcard.xfc,.xface.fr.xfc{display:flex;flex-direction:column;padding:12px;gap:0;background:var(--panel);box-sizing:border-box;overflow:hidden}
+  .xface.fr.xfc{height:100%}
+  .xfcg{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(250px,31%) minmax(0,1fr);gap:10px}
+  .xfcl,.xfcr{display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0}
+  .xfct{background:var(--panel2);border-radius:18px;padding:14px 16px;min-width:0;box-sizing:border-box}
+  .xfc .xch{padding-right:0!important}.xfc .xmore,.xfc .xrl,.xfc .xgoalt,.xfc .xhero .u+.xpill{display:none!important}
+  .xfch .xhero{margin:10px 0 0;gap:6px;flex-wrap:nowrap}
+  .xfch .xhero b{font-family:"IBM Plex Sans",sans-serif;font-weight:300;font-size:clamp(46px,6.2vw,64px);letter-spacing:-.04em;line-height:1}
+  .xfch .xhero .u{font-size:13px}
+  .xfcw{font-size:16px;font-weight:600;margin-top:6px}
+  .xfch>.xpill{display:inline-flex;margin-top:8px}
+  .xfch .xbdg{margin-top:10px}
+  .xfca{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+  .xfca .xfdesc{display:block!important;-webkit-line-clamp:unset!important;flex:0 1 auto;min-height:48px!important;max-height:none!important;overflow-y:auto;margin:0}
+  .xfca>:not(.xfdesc){flex:0 0 auto}.xfca .xacts{margin-top:auto}
+  .xfcc{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:8px}
+  .xfchd{display:flex;align-items:center;gap:10px;min-height:36px}
+  .xfchd>span{flex:1;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .xfc:has(>.xfacex) .xfchd{padding-right:40px}
+  .xfchd .xseg{flex:0 1 330px;margin:0}
+  .xfcc .xspark,.xidock .xcard.xfc .xfcc .xspark{flex:1 1 auto!important;min-height:0!important;max-height:none!important;height:auto!important;display:flex;flex-direction:column}
+  .xfcc .xspark svg,.xidock .xcard.xfc .xfcc .xspark svg{flex:1 1 auto;height:auto!important;min-height:0!important;aspect-ratio:auto!important;width:100%}
+  #xPopDock .xcard .xfc .xfcc .xspark,#xPopDock .xcard.xfc .xfcc .xspark{flex:1 1 auto!important;height:auto!important;min-height:0!important}
+  #xPopDock .xcard .xfc .xfcc .xspark svg,#xPopDock .xcard.xfc .xfcc .xspark svg{flex:1 1 auto!important;height:auto!important;min-height:0!important}
+  .xfca .xacts{gap:8px}.xfca .xacts .btn,.xfca .xacts button{min-width:0}
+  .xfc .xrisk{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-columns:none;gap:10px}
+  .xfc .xrk{background:var(--panel2);border-radius:18px;padding:12px 14px;gap:0}
+  .xfc .xrk .xfl{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .xfc .xrk .xfv{display:flex;align-items:baseline;gap:6px;margin-top:4px;white-space:nowrap}
+  .xfc .xrk .xfv b{font-family:"IBM Plex Sans",sans-serif;font-weight:300;font-size:26px;letter-spacing:-.02em}
+  .xfc .xrk .xfv em{font-style:normal;font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+  .xfc .xrk>i{display:none}
+  .xfg{position:relative;height:24px;margin-top:6px}
+  .xfg .tr{position:absolute;left:0;right:0;top:4px;height:6px;border-radius:3px;background:var(--line)}
+  .xfg .fl{position:absolute;left:0;top:4px;height:6px;border-radius:3px}
+  .xfg .sp{position:absolute;top:0;width:2px;height:14px;margin-left:-1px;background:var(--ink)}
+  .xfg .sl{position:absolute;top:15px;font-size:10px;color:var(--muted);transform:translateX(-50%);white-space:nowrap}
+  .xfg .me{position:absolute;top:0;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px var(--panel2)}
+  .xfcap{font-size:12.5px;line-height:1.35;color:var(--ink2);margin-top:2px;white-space:normal;overflow-wrap:anywhere}
+  .xfc .xrk{overflow:hidden}.xfch .xhero .u{white-space:nowrap}
+  .xfca .xacts .xic{width:28px!important;height:28px!important;border-radius:8px}.xfca .xacts .xic svg{width:16px;height:16px}}
 @media (max-width:700px){.xtabab{display:inline-flex!important}
   .xmh{position:relative}.xmh h2{padding-right:56px}#xmClose{position:absolute;top:12px;right:16px}.xmhr{margin-top:11px}
   .xmhr .xtabs{display:flex;flex-wrap:nowrap;width:100%;gap:6px}.xmhr .xtab{flex:1 1 auto;justify-content:center;white-space:nowrap;padding:0 8px;min-height:42px;font-size:14px;gap:6px}.xmhr .xtab svg{display:none}
@@ -2632,16 +2692,19 @@ function xSrcRect(sel){const el=sel&&document.querySelector(sel);if(!el)return n
 /* zoom between a small source (a tile, a dot, the Best Match button) and a card: the card starts scaled and
    clipped to the source's shape and place, then opens to full size. The reverse plays on close. */
 function xZoomKF(card,src){const d=card.getBoundingClientRect();if(!d.width||!d.height||!src)return null;
+  /* the weather-style board is too big to clip-animate smoothly on a phone: it scales up out of the source and fades in (transform and opacity only) */
+  if(card.querySelector('.xfcg')){const k=Math.min(.6,Math.max(src.width/d.width,src.height/d.height,.12)),tx=src.left+src.width/2-d.left-d.width*k/2,ty=src.top+src.height/2-d.top-d.height*k/2;
+    return [{transform:`translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${k.toFixed(4)})`,opacity:0},{transform:'none',opacity:1}]}
   const sw=Math.max(src.width,24),sh=Math.max(src.height,24),ar=sw/sh;let cw=d.width,ch=cw/ar;if(ch>d.height){ch=d.height;cw=ch*ar}
   const x0=(d.width-cw)/2,y0=0,k=sw/cw,cx=src.left+src.width/2-sw/2,cy=src.top+src.height/2-sh/2;
   const from={transform:`translate(${(cx-d.left-x0*k).toFixed(1)}px,${(cy-d.top-y0*k).toFixed(1)}px) scale(${k.toFixed(4)})`,clipPath:`inset(${y0}px ${(d.width-x0-cw).toFixed(1)}px ${(d.height-y0-ch).toFixed(1)}px ${x0.toFixed(1)}px round ${(8/k).toFixed(1)}px)`};
   return [from,{transform:'none',clipPath:'inset(0px 0px 0px 0px round 14px)'}]}
 function xGrowIn(el,src,dur){if(!el||!el.animate||XREDUCE.matches)return;const kf=xZoomKF(el,src);
-  if(kf){el.style.transformOrigin='0 0';const a=el.animate([{...kf[0],opacity:.85},{opacity:1,offset:.25},kf[1]],{duration:dur||460,easing:'cubic-bezier(.2,0,0,1)'});a.onfinish=a.oncancel=()=>{el.style.transformOrigin=''};return a}
+  if(kf){el.style.transformOrigin='0 0';const a=el.animate([{opacity:.85,...kf[0]},{opacity:1,offset:.25},kf[1]],{duration:dur||460,easing:'cubic-bezier(.2,0,0,1)'});a.onfinish=a.oncancel=()=>{el.style.transformOrigin=''};return a}
   return el.animate([{opacity:0,transform:'translateY(24px) scale(.97)'},{opacity:1,transform:'none'}],{duration:320,easing:XEASE.dec})}
 function xPopOut(pop,src){if(!pop||pop.hidden||!pop.animate||XREDUCE.matches)return;const g=pop.cloneNode(true);g.setAttribute('aria-hidden','true');g.style.pointerEvents='none';pop.after(g);
   const card=g.querySelector('.xcard')||g.querySelector('.xpopdock'),kf=card&&xZoomKF(card,src);
-  if(kf){card.style.transformOrigin='0 0';card.animate([kf[1],{opacity:1,offset:.75},{...kf[0],opacity:.4}],{duration:340,easing:'cubic-bezier(.3,0,.2,1)',fill:'forwards'})}
+  if(kf){card.style.transformOrigin='0 0';card.animate([kf[1],{opacity:1,offset:.75},{opacity:.4,...kf[0]}],{duration:340,easing:'cubic-bezier(.3,0,.2,1)',fill:'forwards'})}
   else if(card)card.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(24px) scale(.97)'}],{duration:240,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});
   const a=g.animate([{opacity:1},{opacity:1,offset:.6},{opacity:0}],{duration:kf?340:240,easing:'ease-in',fill:'forwards'});a.onfinish=()=>g.remove();setTimeout(()=>g.remove(),700)}
 /* a docked card that changes settles in instead of snapping */
@@ -2687,6 +2750,41 @@ function xOpenFx(){const el=xSrc();const row=el&&el.closest('tr');document.query
     a=md.animate([{clipPath:from,opacity:.4},{opacity:1,offset:.3},{clipPath:'inset(0px 0px 0px 0px round 16px)',opacity:1}],{duration:680,easing:'cubic-bezier(.2,0,0,1)',fill:'backwards'})}
   a.onfinish=()=>{md.style.willChange=''}}
 const XPHONE=()=>innerWidth<=700;
+/* Under the hood's phone layout (map fills the window, cards pop up, About tab) also runs on the stacked iPad layout */
+const XSTACK=()=>innerWidth<=1000;
+/* On the stacked iPad / unfolded-phone layout (701-1000px) a card is wide but short, so it splits into two
+   columns: with extras after the risk tiles (shapes key, Best Match, Holdings) the chart stays left and those
+   go right; otherwise the name and description sit left and periods, return, chart and risk go right. */
+/* foldable / small tablet: cards with a chart become a weather-style board (see the .xfc rules) */
+const XFNUM=t=>{const v=parseFloat(String(t||'').replace(/−/g,'-').replace(/[^0-9.+-]/g,''));return isFinite(v)?v:null};
+const XFLAB={Volatility:['Bumpiness','volatility'],Sharpe:['Paid for the ride','Sharpe'],'Max DD':['Deepest dip','from a high'],Fee:['Cost to own','a year']};
+function xFcWord(r){return r==null?'':r>=10?'Strong run':r>=3?'Steady climb':r>-3?'Holding flat':r>-10?'Bumpy patch':'Rough stretch'}
+function xFcDeco(c){const g=c.querySelector(':scope>.xfcg');if(!g)return;const h=g.querySelector('.xfch'),hr=h&&h.querySelector('.xhero');
+  if(h){h.querySelectorAll(':scope>.xpill,:scope>.xfcw').forEach(x=>x.remove());if(hr){const w=document.createElement('div');w.className='xfcw';w.textContent=xFcWord(XFNUM(hr.querySelector('b')&&hr.querySelector('b').textContent));hr.after(w);const p=hr.querySelector('.xpill');if(p)w.after(p)}}
+  const lb=c.querySelector('.xrl'),m=lb&&/vs (\S+)/.exec(lb.textContent),B=m?m[1]:null,pc=v=>Math.max(0,Math.min(100,v*100)).toFixed(1)+'%';
+  c.querySelectorAll('.xrisk .xrk:not(.xfd)').forEach(k=>{const sp=k.querySelector(':scope>span'),b=k.querySelector(':scope>b'),i=k.querySelector(':scope>i');if(!sp||!b)return;const key=sp.textContent.trim(),L=XFLAB[key];if(!L)return;
+    const v=XFNUM(b.textContent),d=i?XFNUM(i.textContent):null,s=v!=null&&d!=null&&B?v-d:null;k.classList.add('xfd');
+    let g2='',cap='';const mk=(pos,grad,fill)=>`<div class="xfg" aria-hidden="true"><i class="tr"${grad?` style="background:${grad}"`:''}></i>${fill?`<i class="fl" style="width:${pc(pos)};background:${fill}"></i>`:''}${s!=null?`<i class="sp" style="left:${pc(fill?Math.abs(s)/(key==='Fee'?1:50):key==='Sharpe'?(s+1)/3:s/50)}"></i><i class="sl" style="left:${pc(fill?Math.abs(s)/(key==='Fee'?1:50):key==='Sharpe'?(s+1)/3:s/50)}">${esc(B)}</i>`:''}${fill?'':`<i class="me" style="left:${pc(pos)}"></i>`}</div>`;
+    if(v!=null){if(key==='Volatility'){g2=mk(v/50,'linear-gradient(90deg,var(--pos),#E8B25E 55%,#E8936A)');const r=s?v/s:null;cap=r!=null?(r>=1.4?`About ${r<2?r.toFixed(1):Math.round(r)}× as bumpy as ${B}`:r<=.75?`Calmer than ${B}`:`Close to ${B}`):v<12?'A calm ride':v<20?'A typical ride':v<30?'A bumpy ride':'A wild ride'}
+      else if(key==='Sharpe'){g2=mk((v+1)/3,'linear-gradient(90deg,#E8936A,#E8B25E 45%,var(--pos))');cap=v<0?'Took the risk, lost money':s!=null&&v>s+.1?`More reward per bump than ${B}`:s!=null&&v<s-.1?`Less reward per bump than ${B}`:v<.5?'Thin reward for the risk':v<1?'Fair reward for the risk':'Strong reward for the risk'}
+      else if(key==='Max DD'){g2=mk(Math.abs(v)/50,'','#E8936A');cap=s!=null?`${B}'s worst was ${xu(s/100)}`:'Worst drop from a high'}
+      else if(key==='Fee'){g2=mk(v,'','#E8B25E');cap=`$${Math.round(v*100)} a year per $10k`+(s!=null?` (${B} $${Math.round(s*100)})`:'')}}
+    sp.className='xfl';sp.textContent=L[0];const fv=document.createElement('div');fv.className='xfv';b.before(fv);fv.append(b);const em=document.createElement('em');em.textContent=L[1];fv.append(em);
+    k.insertAdjacentHTML('beforeend',g2+(cap?`<div class="xfcap">${esc(cap)}</div>`:''))})}
+function xFc(c){if(c.querySelector(':scope>.xfcg'))return xFcDeco(c),true;const q=s=>c.querySelector(':scope>'+s),ch=q('.xch'),sp=q('.xspark');if(!ch||!sp)return false;
+  const el=(cl,...k)=>{const e=document.createElement('div');e.className=cl;k.forEach(x=>x&&e.append(x));return e};
+  const skip=new Set([ch,sp,q('.xbdg'),q('.xhero'),q('.xseg'),q('.xrisk'),q('.xfdesc'),q('.xfacex')]);
+  const hd=el('xfchd');const lab=document.createElement('span');lab.textContent='How it moved';hd.append(lab);if(q('.xseg'))hd.append(q('.xseg'));
+  const rest=[...c.children].filter(k=>!skip.has(k));
+  const L=el('xfcl',el('xfct xfch',ch,q('.xbdg'),q('.xhero')),el('xfct xfca',q('.xfdesc'),...rest)),R=el('xfcr',el('xfct xfcc',hd,sp),q('.xrisk'));
+  c.append(el('xfcg',L,R));c.classList.add('xfc');xFcDeco(c);return true}
+function xSplit(root){if(!root||!XSTACK()||XPHONE())return;
+  root.querySelectorAll('.xcard:not(.xflipcard),.xface.fr').forEach(c=>{if(c.querySelector(':scope>.xsplitw')||xFc(c))return;
+    const kids=[...c.children],ri=kids.findIndex(k=>k.classList.contains('xrl')),hi=kids.findIndex(k=>k.classList.contains('xch'));if(ri<0||hi<0||hi>ri)return;
+    const extra=kids.slice(ri).some(k=>/\b(xkey|xacts|xbestgo|xbm)\b/.test(k.className)&&getComputedStyle(k).display!=='none');
+    const si=extra?ri:kids.findIndex(k=>k.classList.contains('xseg'));if(si<=hi)return;
+    const w=document.createElement('div'),a=document.createElement('div'),b=document.createElement('div');w.className='xsplitw';a.className='xcol1';b.className='xcol2';
+    kids.slice(hi,si).forEach(k=>a.appendChild(k));kids.slice(si).forEach(k=>b.appendChild(k));w.append(a,b);c.appendChild(w);c.classList.add('xsplit')})}
 function xCascade(withGrow,noKids){if(XREDUCE.matches||!$('xm').animate||!XM.d)return;const sinceOpen=performance.now()-(XM.openAt||0),d0=Math.max(withGrow?150:40,noKids?0:Math.round(420-sinceOpen));
   const tiles=[...document.querySelectorAll('#xTm .xtile')].filter(el=>!el.closest('.xghost')),step=Math.min(18,600/Math.max(1,tiles.length));
   /* tiles fly in from the map's top-left corner and land, biggest first; small ones move faster.
@@ -2865,11 +2963,12 @@ document.addEventListener('mouseout',e=>{if(!e.target.closest||XTOUCH)return;con
 /* open on the period picked on the main page (5Y/10Y and custom days map to the closest range we have) */
 function xStartRng(){const sel=S.b&&S.b.sel;if(!sel)return;let k=sel.p&&XRWORD[sel.p]?sel.p:sel.p==='5Y'||sel.p==='10Y'?'3Y':null;
   if(!k&&sel.d){const d=+sel.d;k=d<=45?'1M':d<=135?'3M':d<=270?'6M':d<=730?'1Y':'3Y'}if(k){XM.rng=k;XM.rngSet=1}}
-function xSetRange(k){XM.rng=k;XM.rngSet=1;XM.rngUser=k;{const L=$('xAbView');if(L&&XM.about){const d=XM.ins||XM.d,old=[...L.querySelectorAll('.xspark polyline')].map(p=>p.getAttribute('points'));if(d){L.querySelector('.xabin').innerHTML=xAboutCard(d);const c=L.querySelector('.xcard');if(c)xDescFill(c);xMoreSync(L);const gl=[];L.querySelectorAll('.xspark polyline').forEach((p,i)=>{if(old[i])gl.push({p,from:old[i]})});if(gl.length&&!XREDUCE.matches)xGlidePolys(gl,460)}}}document.querySelectorAll('.xbk-body').forEach(body=>{if(body._d&&body.offsetParent)xTmPaint(body,body.dataset.mode||'ind')});const d=XM.d;if(!d)return;
+function xSetRange(k){XM.rng=k;XM.rngSet=1;XM.rngUser=k;{const L=$('xAbView');if(L&&XM.about){const d=XM.ins||XM.d,old=[...L.querySelectorAll('.xspark polyline')].map(p=>p.getAttribute('points'));if(d){L.querySelector('.xabin').innerHTML=xAboutCard(d);xSplit(L);const c=L.querySelector('.xcard');if(c)xDescFill(c);xMoreSync(L);const gl=[];L.querySelectorAll('.xspark polyline').forEach((p,i)=>{if(old[i])gl.push({p,from:old[i]})});if(gl.length&&!XREDUCE.matches)xGlidePolys(gl,460)}}}document.querySelectorAll('.xbk-body').forEach(body=>{if(body._d&&body.offsetParent)xTmPaint(body,body.dataset.mode||'ind')});const d=XM.d;if(!d)return;
   /* redraw each line chart at the height it already has, so nothing jumps while periods are clicked through */
   const gl=[];document.querySelectorAll('#xmBody .xspark').forEach(box=>{if(XM.tab==='in'&&box.closest('#xInDock'))return;const c=xFind(box.dataset.xsp);if(!c)return;const col=box.closest('.xcard').style.getPropertyValue('--xc'),sv=box.querySelector('svg'),h=sv&&sv.style.height,olds=[...box.querySelectorAll('polyline')].map(p=>p.getAttribute('points')),par=box.parentNode,nx=box.nextSibling;let html=xSpark(c,d.self,col,c.t);if(h)html=html.replace('<svg ','<svg style="height:'+h+'" ');box.outerHTML=html;const nb=nx?nx.previousSibling:par.lastElementChild;if(nb&&nb.querySelectorAll&&!XREDUCE.matches)[...nb.querySelectorAll('polyline')].forEach((p,i)=>{if(olds[i])gl.push({p,from:olds[i]})})});if(gl.length)xGlidePolys(gl,460);
   document.querySelectorAll('#xmBody [data-xrng]').forEach(b=>{const on=b.dataset.xrng===k;b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on)});{const w=document.querySelector('#xmBody .xgwrap');if(w&&w._h0&&!XGMINI())xgPaint(w,XG.cur);if(w&&XGMINI())setTimeout(()=>xgSync(true),0)}
   document.querySelectorAll('#xmBody .xcard').forEach(card=>{const c=xFind(card.dataset.xc);const rk=card.querySelector('.xrisk'),lb=card.querySelector('.xrlr'),hr=card.querySelector('.xhero');if(c&&rk)rk.innerHTML=xRiskTiles(c,d.self,XM.tab==='alt');if(lb)lb.textContent=`Risk vs ${d.self.t} · ${xRngLbl()}`;if(c&&hr&&['self','same','div','mom','own'].includes(c.k))hr.outerHTML=xHero(c,d.self,c.k)});
+  document.querySelectorAll('.xfc').forEach(xFcDeco);
   {const T=$('xCmp');if(T){T.innerHTML=xCmpTable();renderXMButtons()}}
   const rs=xRisk(d.self),gs=$('xgSh'),gd=$('xgDd');if(gs)gs.innerHTML=`<span>Sharpe</span><b>${rs.sh==null?'—':rs.sh.toFixed(2)}</b>`;if(gd)gd.innerHTML=`<span>Max DD</span><b>${xu(rs.dd)}</b>`;if(XM.tab!=='in'){xMatchH();xFitNow()}if(XM.tab==='in'){const tm=$('xTm');tm?xTmMorph(tm,'.xtile',()=>xinPaint()):xinPaint();const dk=$('xInDock');if(dk){const olds=[...dk.querySelectorAll('.xspark polyline')].map(p=>p.getAttribute('points'));dk.dataset.t='~';XM.noReveal=1;try{xinTip(null,false)}finally{XM.noReveal=0}if(olds.length&&!XREDUCE.matches){const gl=[];dk.querySelectorAll('.xspark polyline').forEach((p,i)=>{if(olds[i])gl.push({p,from:olds[i]})});if(gl.length)xGlidePolys(gl,460)}}const ti=$('xtmTitle');if(ti)ti.title=xinNote()}}
 /* return vs volatility dot chart */
@@ -2909,7 +3008,7 @@ function xChartTip(t,on){if(!on&&XM.sel){t=XM.sel;on=true}
   const ptS=k=>k?`#xmBody .xfig .xpt[data-xt="${CSS.escape(k.split('|')[0])}"]`:'';
   if(!dock||!leg||!p){if(wdock&&!wdock.hidden){wdock.hidden=true;wdock.innerHTML='';wdock.dataset.t='';wdock._drawn=null}if(pop&&!pop.hidden){xPopOut(pop,xSrcRect(pop.dataset.src));pop.hidden=true;if(pdock){pdock.innerHTML='';pdock.dataset.t='';pdock._drawn=null}}if(leg)leg.classList.remove('showcard');xMatchH();return xTipBase(t,on)}
   xTipBase(t,false);if(svg){svg.querySelector('.xdots').classList.toggle('xfade',!rest);svg.querySelectorAll('.xpt').forEach(g=>g.classList.toggle('on',!rest&&g.dataset.xt===t))}
-  const dk=t+(rest?'|rest':''),wasT=dock.dataset.t,wasHid=mob?pop.hidden:wdock.hidden;let chg=false;if(dock.dataset.t!==dk){chg=true;XM.restKey=p.k==='self'&&XM.tab==='alt';dock.innerHTML=p.k==='self'?xSelfCard(XM.d.self):xCard(p,XM.d.self,p.k,true);XM.restKey=false;dock.dataset.t=dk}dock.firstElementChild.classList.toggle('hl',XM.sel===t);if(mob)pop.hidden=false;else{wdock.hidden=false;leg.classList.add('showcard')}
+  const dk=t+(rest?'|rest':''),wasT=dock.dataset.t,wasHid=mob?pop.hidden:wdock.hidden;let chg=false;if(dock.dataset.t!==dk){chg=true;XM.restKey=p.k==='self'&&XM.tab==='alt';dock.innerHTML=p.k==='self'?xSelfCard(XM.d.self):xCard(p,XM.d.self,p.k,true);XM.restKey=false;dock.dataset.t=dk;if(mob)xSplit(dock)}dock.firstElementChild.classList.toggle('hl',XM.sel===t);if(mob)pop.hidden=false;else{wdock.hidden=false;leg.classList.add('showcard')}
   {const clk=XM.sel===t&&dock._selDrawn!==t;if(XM.sel!==t)dock._selDrawn=null;if(chg||clk)xDrawCard(dock,dk,mob&&wasHid?260:80,clk);if(clk)dock._selDrawn=t}
   if(mob){const sel=XM.popSrc||ptS(dk);XM.popSrc=null;if(wasHid||chg)pop.dataset.src=sel;if(wasHid&&!XREDUCE.matches&&pop.animate){pop.animate([{opacity:0},{opacity:1}],{duration:200,easing:'ease-out'});xGrowIn(dock.firstElementChild,xSrcRect(sel))}}else if(!mob&&chg&&wasT&&!wasHid)xSwapIn(dock.firstElementChild);renderXMButtons();xDescFill(dock.firstElementChild);xMoreSync(dock);xMatchH();if(!mob&&XM.sel===t)xGrowModal()}
 /* the card and the chart box share one height */
@@ -3063,7 +3162,7 @@ function renderXI(){const b=$('xmBody');renderXMFoot();xSizeModal();
   if(!xinEq(d)||!['stk','ind','sec'].includes(XM.tmMode))XM.tmMode='stk';
   const fig=xinEq(d)?`<figure class="xtmfig"><div class="xtmh"><div class="xtmhr"><b id="xtmTitle" title="${esc(xinNote())}">${xinTitle()}</b>${xTmToggle()}</div></div><div class="xtm" id="xTm"></div></figure>`:xinAssetsHTML(d);
   xSetGlance('');xSizeModal();
-  b.innerHTML=XPHONE()?`<div class="xtop xin">${fig}</div><div class="xpop" id="xInPop" hidden><div class="xpopwrap"><div class="xpopdock xidock" id="xInDock">${xAboutCard(d)}</div></div></div>`
+  b.innerHTML=XSTACK()?`<div class="xtop xin">${fig}</div><div class="xpop" id="xInPop" hidden><div class="xpopwrap"><div class="xpopdock xidock" id="xInDock">${xAboutCard(d)}</div></div></div>`
     :`<div class="xtop xin">${fig}<div class="xcdock xidock" id="xInDock">${xAboutCard(d)}</div></div>`;
   if(!d.pf&&xinEq(d)&&XGRP[t]===undefined)xGrpLoad(t).then(()=>{if(XM.d===d&&XM.tab==='in'&&!$('xm').hidden)xinFit()});
   $('xInDock').dataset.t='';xMoreSync($('xInDock'));xinFit();xinFitRow();xinPaint();if(XM.sel&&xFind(XM.sel))xinTip(XM.sel,true);
@@ -3240,7 +3339,7 @@ function xAboutView(on,next){const md=$('xm').querySelector('.xmd'),B=$('xmBody'
   if(on){if(XM.about||!XM.t)return;const d=XM.ins||XM.d;if(!d){if(!XM.errI)xinLoad(XM.t).then(x=>{XM.ins=XM.ins||x;xAboutView(true)}).catch(()=>{});return}
     if(XM.sel){const t=XM.sel;XM.sel=null;XM.tab==='in'?xinTip(t,false):xChartTip(t,false)}
     if(!L){L=document.createElement('div');L.id='xAbView';L.className='xabview';md.appendChild(L)}
-    L.style.top=B.offsetTop+'px';L.style.height=B.offsetHeight+'px';L.innerHTML=`<div class="xabin">${xAboutCard(d)}</div>`;
+    L.style.top=B.offsetTop+'px';L.style.height=B.offsetHeight+'px';L.innerHTML=`<div class="xabin">${xAboutCard(d)}</div>`;xSplit(L);
     const card=L.querySelector('.xcard');if(card)xDescFill(card);xMoreSync(L);XM.about=true;xHead();
     if(fast){B.style.visibility='hidden';return}
     B.animate([{transform:P+'rotateX(0deg)'},{transform:P+'rotateX(90deg)'}],{duration:230,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}).onfinish=function(){B.style.visibility='hidden';this.cancel()};
@@ -3308,7 +3407,7 @@ function xinTip(t,on){const dock=$('xInDock'),d=XM.d;if(!dock||!d)return;const s
   const tm=$('xTm');if(tm){tm.classList.toggle('fade',!!show);tm.querySelectorAll('.xtile[data-ht]').forEach(x=>x.classList.toggle('on',x.dataset.ht===show))}
   const c=show?xFind(show):null,key=c?show+(XM.sel===show?'*':''):'';if(dock.dataset.t===key)return;
   const tlS=k=>k?`#xTm>.xtile[data-ht="${CSS.escape(k.replace(/\*$/,''))}"]`:'',pop0=$('xInPop'),prevK=dock.dataset.t;if(pop0&&!pop0.hidden&&!c)xPopOut(pop0,xSrcRect(pop0.dataset.src||tlS(prevK)));
-  dock.innerHTML=c?(c.k==='rest'?xRestCard(d):c.k==='grp'?xGrpCard(c,d):xHoldCard(c,d.self)):xAboutCard(d);dock.dataset.t=key;xDrawCard(dock,key.replace(/\*$/,''),$('xInPop')&&c?260:80,key.endsWith('*'));
+  dock.innerHTML=c?(c.k==='rest'?xRestCard(d):c.k==='grp'?xGrpCard(c,d):xHoldCard(c,d.self)):xAboutCard(d);dock.dataset.t=key;if($('xInPop'))xSplit(dock);xDrawCard(dock,key.replace(/\*$/,''),$('xInPop')&&c?260:80,key.endsWith('*'));
   const pop=$('xInPop');if(pop){if(c&&dock.firstElementChild)dock.firstElementChild.insertAdjacentHTML('afterbegin',xFaceX());const was=pop.hidden;pop.hidden=!c;
     if(c)pop.dataset.src=tlS(show);if(c&&was&&!XREDUCE.matches&&pop.animate){pop.animate([{opacity:0},{opacity:1}],{duration:200,easing:'ease-out'});xGrowIn(dock.firstElementChild,xSrcRect(tlS(show)))}}
   else if(prevK!==undefined&&prevK!=='~'&&!XM.tabAnim)xSwapIn(dock.firstElementChild);
@@ -3321,7 +3420,7 @@ function xinFit(){const dock=$('xInDock'),d=XM.d;if(!dock||!d)return;dock.style.
   meas(xAboutCard(d));if(d.rest)meas(xRestCard(d));d.top.forEach(c=>{if(c.t)meas(xHoldCard({...c,k:'hold'},d.self,true))});if(xinEq(d))['ind','sec'].forEach(m=>xinGroups(d,m).forEach(g=>{if(g.id){const q=xGroup(d,g.id);if(q)meas(xGrpCard(q,d,true))}}));
   dock.innerHTML=html;dock.dataset.t=key;dock.style.minHeight=mx+'px';xinSize(mx)}
 /* the window is as tall as the tallest card needs, and stays that size while clicking around */
-function xinSize(mx){const md=$('xm').querySelector('.xmd'),B=$('xmBody'),row=B&&B.querySelector('.xtop.xin');if(!md||!row||XM.tab!=='in'||XPHONE()||XM.tabAnim)return;
+function xinSize(mx){const md=$('xm').querySelector('.xmd'),B=$('xmBody'),row=B&&B.querySelector('.xtop.xin');if(!md||!row||XM.tab!=='in'||XSTACK()||XM.tabAnim)return;
   const chrome=md.offsetHeight-B.clientHeight,top=row.getBoundingClientRect().top-B.getBoundingClientRect().top+B.scrollTop;
   const need=Math.round(Math.min(innerHeight-24,Math.max(560,chrome+top+mx+60)));const cur=md.offsetHeight;if(cur>=need&&cur-need<40){XM.inH=cur;XM.inSized=true;return}XM.inH=need;
   if(Math.abs(md.offsetHeight-need)>2){md.style.minHeight='';const anim=!XREDUCE.matches&&md.offsetHeight>0&&XM.inSized;if(anim)md.style.transition='height .42s cubic-bezier(.22,.9,.3,1)';md.style.height=need+'px';
@@ -3333,7 +3432,7 @@ function xSquarify(items,x,y,w,h){const out=[];let R={x,y,w,h},row=[],rest=items
   while(rest.length){const len=Math.min(R.w,R.h),it=rest[0];if(!row.length||worst(row.concat([it]),len)<=worst(row,len)){row.push(it);rest.shift()}else{lay(row);row=[]}}
   if(row.length)lay(row);return out}
 /* phone: the map grows to fill the sheet down to the bottom (tapping a tile opens its card as a pop-up, so nothing else needs the room) */
-function xinPhoneH(el){if(!XPHONE()){if(el.style.height)el.style.height='';return}const B=$('xmBody');if(!B)return;
+function xinPhoneH(el){if(!XSTACK()){if(el.style.height)el.style.height='';return}const B=$('xmBody');if(!B)return;
   const br=B.getBoundingClientRect(),cs=getComputedStyle(B),avail=B.clientHeight-parseFloat(cs.paddingBottom);let low=0;
   [...B.children].forEach(c=>{const p=getComputedStyle(c).position;if(!c.offsetParent||p==='absolute'||p==='fixed')return;low=Math.max(low,c.getBoundingClientRect().bottom-br.top+B.scrollTop+parseFloat(getComputedStyle(c).marginBottom||0))});
   if(!low)return;const h=Math.max(300,Math.floor(el.offsetHeight+avail-low));if(Math.abs(h-el.offsetHeight)>1)el.style.height=h+'px'}
