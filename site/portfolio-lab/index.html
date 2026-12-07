@@ -925,6 +925,7 @@ header.top{display:none!important}
   .xfg .sp{position:absolute;top:0;width:2px;height:14px;margin-left:-1px;background:var(--ink)}
   .xfg .sl{position:absolute;top:15px;font-size:10px;color:var(--muted);transform:translateX(-50%);white-space:nowrap}
   .xfg .me{position:absolute;top:0;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px var(--panel2)}
+  .xfe{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:-3px;opacity:.85}
   .xfcap{font-size:12.5px;line-height:1.35;color:var(--ink2);margin-top:2px;white-space:normal;overflow-wrap:anywhere}
   .xfc .xrk{overflow:hidden}.xfch .xhero .u{white-space:nowrap}
   .xfca .xacts .xic{width:28px!important;height:28px!important;border-radius:8px}.xfca .xacts .xic svg{width:16px;height:16px}}
@@ -2757,7 +2758,7 @@ const XSTACK=()=>innerWidth<=1000;
    go right; otherwise the name and description sit left and periods, return, chart and risk go right. */
 /* foldable / small tablet: cards with a chart become a weather-style board (see the .xfc rules) */
 const XFNUM=t=>{const v=parseFloat(String(t||'').replace(/−/g,'-').replace(/[^0-9.+-]/g,''));return isFinite(v)?v:null};
-const XFLAB={Volatility:['The risk','volatility'],Sharpe:['The payoff','Sharpe'],'Max DD':['Deepest dip','from peak'],Fee:['Cost to own','a year']};
+const XFLAB={Volatility:['Risk','volatility'],Sharpe:['Risk vs. reward','Sharpe'],'Max DD':['Deepest dip','from peak'],Fee:['Cost to own','a year']};
 function xFcWord(r){return r==null?'':r>=10?'Strong run':r>=3?'Steady climb':r>-3?'Holding flat':r>-10?'Bumpy patch':'Rough stretch'}
 function xFcDeco(c){const g=c.querySelector(':scope>.xfcg');if(!g)return;const h=g.querySelector('.xfch'),hr=h&&h.querySelector('.xhero');
   if(h){h.querySelectorAll(':scope>.xpill,:scope>.xfcw').forEach(x=>x.remove());if(hr){const w=document.createElement('div');w.className='xfcw';w.textContent=xFcWord(XFNUM(hr.querySelector('b')&&hr.querySelector('b').textContent));hr.after(w);const p=hr.querySelector('.xpill');if(p)w.after(p)}}
@@ -2765,8 +2766,8 @@ function xFcDeco(c){const g=c.querySelector(':scope>.xfcg');if(!g)return;const h
   c.querySelectorAll('.xrisk .xrk:not(.xfd)').forEach(k=>{const sp=k.querySelector(':scope>span'),b=k.querySelector(':scope>b'),i=k.querySelector(':scope>i');if(!sp||!b)return;const key=sp.textContent.trim(),L=XFLAB[key];if(!L)return;
     const v=XFNUM(b.textContent),d=i?XFNUM(i.textContent):null,s=v!=null&&d!=null&&B?v-d:null;k.classList.add('xfd');
     let g2='',cap='';const mk=(pos,grad,fill)=>`<div class="xfg" aria-hidden="true"><i class="tr"${grad?` style="background:${grad}"`:''}></i>${fill?`<i class="fl" style="width:${pc(pos)};background:${fill}"></i>`:''}${s!=null?`<i class="sp" style="left:${pc(fill?Math.abs(s)/(key==='Fee'?1:50):key==='Sharpe'?(s+1)/3:s/50)}"></i><i class="sl" style="left:${pc(Math.max(.07,Math.min(.93,fill?Math.abs(s)/(key==='Fee'?1:50):key==='Sharpe'?(s+1)/3:s/50)))}">${esc(B)}</i>`:''}${fill?'':`<i class="me" style="left:${pc(pos)}"></i>`}</div>`;
-    if(v!=null){if(key==='Volatility'){g2=mk(v/50,'linear-gradient(90deg,var(--pos),#E8B25E 55%,#E8936A)');const r=s?v/s:null;cap=r!=null?(r>=1.4?`${r<2?r.toFixed(1):Math.round(r)}× the risk of ${B}`:r<=.75?`Safer than ${B}`:`Same risk as ${B}`):v<12?'Low risk':v<20?'Typical risk':v<30?'High risk':'Very high risk'}
-      else if(key==='Sharpe'){g2=mk((v+1)/3,'linear-gradient(90deg,#E8936A,#E8B25E 45%,var(--pos))');cap=v<0?'Didn\'t pay off this time':s!=null&&v>s+.1?`Paid off better than ${B}`:s!=null&&v<s-.1?`Paid off less than ${B}`:s!=null?`Paid off about like ${B}`:v<.5?'A thin payoff for the risk':v<1?'A fair payoff for the risk':'A strong payoff for the risk'}
+    if(v!=null){if(key==='Volatility'){g2=mk(v/50,'linear-gradient(90deg,var(--pos),#E8B25E 55%,#E8936A)')+'<div class="xfe" aria-hidden="true"><span>Low</span><span>High</span></div>';const r=s?v/s:null;cap=r!=null?(r>=1.4?`${r<2?r.toFixed(1):Math.round(r)}× the risk of ${B}`:r<=.75?`Less risk than ${B}`:`Same risk as ${B}`):v<12?'Low risk':v<20?'Typical risk':v<30?'High risk':'Very high risk'}
+      else if(key==='Sharpe'){g2=mk((v+1)/3,'linear-gradient(90deg,#E8936A,#E8B25E 45%,var(--pos))')+'<div class="xfe" aria-hidden="true"><span>Not worth it</span><span>Worth it</span></div>';cap=v<0?'Not worth the risk so far':s!=null&&v>s+.1?`Better balance than ${B}`:s!=null&&v<s-.1?`Weaker balance than ${B}`:s!=null?`About the same balance as ${B}`:v<.5?'Thin reward for the risk':v<1?'Fair reward for the risk':'Strong reward for the risk'}
       else if(key==='Max DD'){g2=mk(Math.abs(v)/50,'','#E8936A');cap=s!=null?`${B}'s worst was ${xu(s/100)}`:'Worst drop from a high'}
       else if(key==='Fee'){g2=mk(v,'','#E8B25E');cap=`$${Math.round(v*100)} a year per $10k`+(s!=null?` (${B} $${Math.round(s*100)})`:'')}}
     sp.className='xfl';sp.textContent=L[0];const fv=document.createElement('div');fv.className='xfv';b.before(fv);fv.append(b);const em=document.createElement('em');em.textContent=L[1];fv.append(em);
