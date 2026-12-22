@@ -1413,10 +1413,10 @@ const INFO = {
   y3:{t:()=>'3-year return (per year)',w:()=>'The average yearly return if you had bought 3 years ago.',h:()=>'Same compound-growth math as the 10-year number, over 3 years.',y:()=>'A middle view: long enough to smooth out a single bad quarter, short enough to reflect recent markets.'},
   y5:{t:()=>'5-year return (per year)',w:()=>'The average yearly return if you had bought 5 years ago.',h:()=>'Same compound-growth math as the 10-year number, over 5 years.',y:()=>'Covers at least one full up-and-down cycle in most periods, so it is harder for luck to carry the number.'},
   vol:{t:()=>'Volatility',w:()=>'Lower is steadier. How much the price swings up and down, as a yearly percentage.',h:()=>'The standard deviation of daily returns over the period you pick above the chart, scaled to a year (times the square root of 252 trading days).',y:()=>'Around 15% is typical for the S&P 500. A fund at 25% swings much harder: a normal year could easily be 25% better or worse than its average.'},
-  sharpe:{t:()=>'Sharpe ratio',w:()=>'Higher is better. How much return you got for the risk you took. Think of it as a "smoothness score" for your returns.',h:()=>'Take the average return minus what SHY (near-cash) earned, then divide by how much returns bounced around, scaled to a year. In Build a portfolio it uses daily prices over the period you pick above the chart. In Your portfolios it uses month-end prices over up to 10 years.',y:()=>'Two portfolios can both make 10% a year: one with gentle ups and downs, the other on a roller coaster. The higher Sharpe is the smoother ride for the same payoff. Rough guide: under 0.5 is weak, 0.5 to 1 is good, above 1 is very good.'},
+  sharpe:{t:()=>'Sharpe ratio',w:()=>'Higher is better. How much return you got for the risk you took. Think of it as a "smoothness score" for your returns.',h:()=>'Take the average return minus what SHY (near-cash) earned, then divide by how much returns bounced around, scaled to a year. In Build a portfolio it uses daily prices over the period you pick above the chart. In Your portfolios it uses month-end prices over up to 10 years. For a mix of ETFs it uses the standard portfolio formula: your exact percentages, how much each ETF moves, and how much they move together. Returns and charts instead assume you bought once and held.',y:()=>'Two portfolios can both make 10% a year: one with gentle ups and downs, the other on a roller coaster. The higher Sharpe is the smoother ride for the same payoff. Rough guide: under 0.5 is weak, 0.5 to 1 is good, above 1 is very good.'},
   er:{t:()=>'Expense ratio (fee)',w:()=>'Lower is better. The yearly fee the fund charges, taken out of its returns automatically.',h:()=>'From Yahoo Finance, refreshed weekly. The total row is the fee of your mix, weighted by your percentages.',y:()=>'On $10,000, a 0.10% fee costs $10 a year and a 0.75% fee costs $75. Small differences add up over decades.'},
   dd:{t:()=>'Max drawdown',w:()=>'Closer to 0% is better. The worst drop from a high point to a low point before it recovered. In Build a portfolio it covers the period you pick above the chart; in Your portfolios, the last 10 years.',h:()=>'Track the highest daily close reached so far; the biggest percentage fall below that high is the max drawdown.',y:()=>'It answers "how much pain would I have had to sit through?" A −30% drawdown means $100,000 fell to $70,000 at some point. This is the number that makes people panic-sell at the bottom.'},
-  vol:{t:()=>'Volatility',w:()=>'Lower is calmer. How much the portfolio’s value swings around from month to month.',h:()=>'The standard deviation of monthly returns, scaled up to a year.',y:()=>'Higher volatility means bigger swings in both directions. In about two out of three years, the return lands within one volatility of the average. Lower is calmer.'},
+  vol:{t:()=>'Volatility',w:()=>'Lower is calmer. How much the portfolio’s value swings around from month to month.',h:()=>'The standard deviation of returns, scaled up to a year. For a mix of ETFs it uses your exact percentages and how much the ETFs move together.',y:()=>'Higher volatility means bigger swings in both directions. In about two out of three years, the return lands within one volatility of the average. Lower is calmer.'},
   worst:{t:()=>'Worst calendar year',w:()=>'Closer to 0% (or positive) is better. The worst January-to-December return in the last 10 years, and which year it was.',h:()=>'The return from each December 31 to the next; the lowest one is shown.',y:()=>'A gut check: could you have held on through that year without selling?'},
   _views:{t:()=>'Cumulative % and Momentum',sec:L=>[['Cumulative %','The total return from the start of the period you pick (3M to 10Y) to today. Every line starts at 0%, so the highest line made the most.'],['Momentum',`At each month-end, the return over the previous ${L} months. Pick 3, 6 or 12 months right next to Momentum. The period buttons only set how far back the chart goes.`],['Which to use','Cumulative % shows who came out ahead. Momentum shows who is gaining or losing strength right now, which is what the 12% Solution trades on (it uses 3 months).']]},
   returns:{t:()=>'Returns',sec:()=>[['What they show','How much it gained or lost if you had bought at the start of each period and held to today, dividends included.'],['How to read them','3M, 6M and 1Y are total returns. 3Y, 5Y and 10Y are average returns per year, so a long period compares fairly with a short one.'],['Why it matters','Compare recent strength (3M to 1Y) with the long-term record (3Y and up). A fund that is strong on both is more convincing than one strong on only one.'],['Newer ETFs','If an ETF started trading after the others in a portfolio, its share is spread across the others until its first day. On that day the portfolio is reset to your percentages, so the total still covers the full history.']]},
@@ -1540,6 +1540,16 @@ function bhGen(pxf,N,p,s){const ws=weights(p);if(!ws.length||s==null||s<0)return
   for(let i=s+1;i<N;i++){let v=0,ok=true;for(const x of units){const a=pxf(x.t,i);if(a==null){ok=false;break}v+=x.u*a}if(!ok)continue;out[i]=v;
     if(units.length<ws.length&&ws.some(x=>pxf(x.t,i)!=null&&!units.some(y=>y.t===x.t)))reset(i,v)}
   return out}
+/* the same mix held at its exact percentages, for Sharpe and volatility. Each step's return is the weighted sum of the
+   ETFs' returns, so its mean is sum(w*mean) and its variance is sum(wi*wj*si*sj*corr): the textbook portfolio formula.
+   Returns, charts and drawdowns stay buy and hold (bhGen). ETFs that start later join when they have prices, as above */
+function fwGen(pxf,N,p,s){const ws=weights(p);if(!ws.length||s==null||s<0)return null;let on=ws.filter(x=>pxf(x.t,s)!=null);if(!on.length)return null;
+  const out=new Array(N).fill(null);out[s]=1;let q=s;
+  for(let i=s+1;i<N;i++){if(on.some(x=>pxf(x.t,i)==null))continue;let v=0,tw=0;for(const x of on){v+=x.w*(pxf(x.t,i)/pxf(x.t,q)-1);tw+=x.w}
+    out[i]=out[q]*(1+v/tw);q=i;if(on.length<ws.length)on=ws.filter(x=>pxf(x.t,i)!=null)}
+  return out}
+function fwSeries(p,s){return fwGen(px,DS.n,p,s)}
+function fwd(p,s){return fwGen(pxd,D.n,p,s)}
 function firstAny(ts){for(let i=0;i<DS.n;i++){if(ts.some(t=>px(t,i)!=null))return i}return null}
 function dFirstAny(ts){for(let i=0;i<D.n;i++){if(ts.some(t=>pxd(t,i)!=null))return i}return null}
 function bhSeries(p,s){return bhGen(px,DS.n,p,s)}
@@ -1587,9 +1597,10 @@ function computeTW(){delete D.P.TPS;delete DS.P.TPS;DS.tickers=DS.tickers.filter
   /* TPS: the 12% Solution as a holdable ETF that only exists here */
   D.P.TPS=Vd;DS.P.TPS=V.slice();if(!DS.tickers.includes('TPS')){DS.tickers.push('TPS');DS.tickers.sort()}}
 function shyMonthly(i){const a=px('SHY',i),b=px('SHY',i-1);return a!=null&&b!=null?a/b-1:0}
-function statsFromValues(V,s){ // V normalized values indexed by month, valid from s to last
+function statsFromValues(V,s,F){ // V normalized values indexed by month, valid from s to last; F the same mix at fixed percentages, for Sharpe and volatility
+  F=F||V;
   const last=DS.last;if(s==null||V[s]==null)return null;const n=last-s;if(n<12)return null;
-  const mr=[],ex=[];for(let i=s+1;i<=last;i++){const r=V[i]/V[i-1]-1;mr.push(r);ex.push(r-shyMonthly(i))}
+  const mr=[],ex=[];for(let i=s+1;i<=last;i++){const r=F[i]/F[i-1]-1;mr.push(r);ex.push(r-shyMonthly(i))}
   const mean=a=>a.reduce((x,y)=>x+y,0)/a.length,sd=a=>{const m=mean(a);return Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/(a.length-1))};
   let pk=V[s],dd=0;for(let i=s;i<=last;i++){pk=Math.max(pk,V[i]);dd=Math.min(dd,V[i]/pk-1)}
   let worst=null,worstY=null;for(let i=s+12;i<=last;i++){if(DS.months[i].slice(5)==='12'&&V[i-12]!=null){const r=V[i]/V[i-12]-1;if(worst==null||r<worst){worst=r;worstY=DS.months[i].slice(0,4)}}}
@@ -1610,7 +1621,7 @@ function buildSeries(){
     const ws=weights(p),ts=ws.map(x=>x.t);const missing=p.rows.filter(r=>!HAS(r.t)).map(r=>r.t);
     const fc=ts.length&&!missing.length?firstAny(ts):null;const fcD=ts.length&&!missing.length?dFirstAny(ts):null;
     const s=fc==null?null:Math.max(s10,fc);const V=s==null?null:bhSeries(p,s);
-    const st=V?statsFromValues(V,s):null;
+    const st=V?statsFromValues(V,s,fwSeries(p,s)):null;
     return mk({id:p.id,p,name:p.name,color:ecol(p.color),dash:edash(p.color),sw:2.5,locked:false,ws,missing,fc,
       st,y10:st&&st.years>=9.99?st.cagr:null,short:st&&st.years<9.99?st:null,
       holds:p.rows.length?p.rows.map(r=>r.t+' '+r.w+'%').join(' · '):'No ETFs yet'},s0=>bhd(p,s0),fcD,sd=>bhdRet(p,sd));
@@ -1780,17 +1791,17 @@ let ER={};/* expense ratio in percent per ticker (data/er.json on the website) *
 const fmtER=v=>v==null?'—':v.toFixed(2)+'%';
 function mixER(){const p=mixP();const ws=weights(p);if(!ws.length)return null;let a=0,tw=0;ws.forEach(x=>{if(ER[x.t]!=null){a+=ER[x.t]*x.w;tw+=x.w}});return tw>0.999?a/tw:null}
 function pStats(p,sel){const ws=weights(p);if(!ws.length)return null;const ts=ws.map(x=>x.t);const fc=firstAny(ts);if(fc==null)return null;
-  const s=Math.max(fc,DS.last-120);const V=bhSeries(p,s);let st=V?statsFromValues(V,s):null;
+  const s=Math.max(fc,DS.last-120);const V=bhSeries(p,s);let st=V?statsFromValues(V,s,fwSeries(p,s)):null;
   if(st){const fd=dFirstAny(ts);const sd=Math.max(fd,selStart({p:'10Y'}));st.dd=ddDaily(bhd(p,sd),sd)}
   /* Build a portfolio: Sharpe and max drawdown follow the period picked above the chart (worst year stays 10 years) */
-  if(sel){const fd=dFirstAny(ts);const s0=Math.max(fd==null?0:fd,selStart(sel));const r=periodRisk(bhd(p,s0),s0);
+  if(sel){const fd=dFirstAny(ts);const s0=Math.max(fd==null?0:fd,selStart(sel));const r=periodRisk(bhd(p,s0),s0,fwd(p,s0));
     if(r){st=st?{...st,sharpe:r.sharpe,dd:r.dd,vol:r.vol}:{sharpe:r.sharpe,dd:r.dd,vol:r.vol,worst:null,worstY:null}}else if(st)st={...st,sharpe:null,dd:null,vol:null}}
   return {st}}
 /* daily Sharpe (excess return over SHY, annualized) and max drawdown from day s to the latest price */
-function periodRisk(V,s){if(!V||s==null||V[s]==null)return null;const ex=[];let pk=V[s],dd=0;
-  for(let i=s+1;i<=D.last;i++){if(V[i]==null||V[i-1]==null)continue;const r=V[i]/V[i-1]-1;const a=pxd('SHY',i),b=pxd('SHY',i-1);ex.push(r-(a!=null&&b!=null?a/b-1:0));pk=Math.max(pk,V[i]);dd=Math.min(dd,V[i]/pk-1)}
+function periodRisk(V,s,F){if(!V||s==null||V[s]==null)return null;F=F||V;const ex=[];let pk=V[s],dd=0;
+  for(let i=s+1;i<=D.last;i++){if(V[i]==null||V[i-1]==null)continue;const r=F[i]/F[i-1]-1;const a=pxd('SHY',i),b=pxd('SHY',i-1);ex.push(r-(a!=null&&b!=null?a/b-1:0));pk=Math.max(pk,V[i]);dd=Math.min(dd,V[i]/pk-1)}
   if(ex.length<15)return null;const m=ex.reduce((x,y)=>x+y,0)/ex.length;const sd=Math.sqrt(ex.reduce((x,y)=>x+(y-m)**2,0)/(ex.length-1));
-  const rr=[];for(let i=s+1;i<=D.last;i++){if(V[i]!=null&&V[i-1]!=null)rr.push(V[i]/V[i-1]-1)}const rm=rr.reduce((x,y)=>x+y,0)/rr.length,vol=Math.sqrt(rr.reduce((x,y)=>x+(y-rm)**2,0)/(rr.length-1))*Math.sqrt(252);
+  const rr=[];for(let i=s+1;i<=D.last;i++){if(V[i]!=null&&V[i-1]!=null)rr.push(F[i]/F[i-1]-1)}const rm=rr.reduce((x,y)=>x+y,0)/rr.length,vol=Math.sqrt(rr.reduce((x,y)=>x+(y-rm)**2,0)/(rr.length-1))*Math.sqrt(252);
   return {sharpe:sd>0?m/sd*Math.sqrt(252):null,dd,vol}}
 function bmVal(o,k){if(!o)return null;return o.st?o.st[k]:null}
 function bmCell(o,k,best,bold){const v=bmVal(o,k);const neg=(k!=='sharpe')&&v!=null&&v<0?' neg':'';const b=best&&best[k]!=null&&v===best[k]?' best':'';
@@ -2168,7 +2179,7 @@ function renderPortfolios(){if(!$('ptable'))return;
   $('ptable').innerHTML=`<thead><tr class="grow"><th></th><th></th><th class="grp" colspan="6"><span class="gl"><span class="cap">Returns</span>${infoBtn('returns','returns')}</span></th><th></th><th></th><th></th><th></th></tr><tr><th style="text-align:left"><span class="cap">Portfolio</span></th>${PCOLS.map(([k,lab,info])=>`<th class="r${k==='ret'?'':' dsk'}"><span class="hw"><button type="button" class="sort" data-sort="${k}" aria-pressed="${S.sortKey===k}">${lab(L)}${S.sortKey===k?(S.sortDir<0?' ↓':' ↑'):''}</button>${['m1','m3','m6','y1','y3','y5'].includes(k)?'':infoBtn(info,lab(L))}</span></th>`).join('')}<th class="dsk"></th><th class="mob"></th></tr></thead>
     <tbody>${body}${S.pfs.length?'':`<tr><td colspan="${ncol}" class="mut" style="padding:18px 6px">No portfolios yet. Open Build a portfolio above to make your first one.</td></tr>`}</tbody>`;
   const shorts=rows.filter(r=>r.short);
-  $('tableFoot').textContent=`Buy and hold, no rebalancing, costs or taxes. Sharpe, max drawdown and worst year cover the last 10 years; Sharpe uses SHY as the risk-free return. Bold is best in each column.`+(shorts.length?` * Less than 10 years of shared price history for ${shorts.map(r=>r.name).join(', ')}; stats cover what's available.`:'');
+  $('tableFoot').textContent=`Buy and hold, no rebalancing, costs or taxes. Sharpe, max drawdown and worst year cover the last 10 years; Sharpe and volatility keep your percentages fixed; Sharpe uses SHY as the risk-free return. Bold is best in each column.`+(shorts.length?` * Less than 10 years of shared price history for ${shorts.map(r=>r.name).join(', ')}; stats cover what's available.`:'');
 }
 
 /* ---------- render all ---------- */
@@ -2881,8 +2892,8 @@ function xWin(){const d=XM.d,to=new Date(d.to+'T00:00:00Z');let st;
   const daily=Date.parse(d.dd[0])<=st,ds=daily?d.dd:d.wd;let i0=0;for(let i=0;i<ds.length;i++){if(Date.parse(ds[i])<=st)i0=i;else break}
   return {ka:daily?'d':'w',i0,ppy:daily?252:52}}
 /* volatility, Sharpe and max drawdown over the range picked; 3Y uses the nightly numbers from daily prices */
-function xRisk(c,any){if((XM.rng==='3Y'&&!any)||!c.d||!c.w||c.d.includes(null)||c.w.includes(null))return {vol:c.vol,sh:c.sh,dd:c.dd};const {ka,i0,ppy}=xWin(),p=c[ka].slice(i0),rf=XM.d.rf?XM.d.rf[ka].slice(i0):null;
-  const r=[],ex=[];let pk=p[0],dd=0;for(let i=1;i<p.length;i++){const x=p[i]/p[i-1]-1;r.push(x);ex.push(x-(rf?rf[i]/rf[i-1]-1:0));pk=Math.max(pk,p[i]);dd=Math.min(dd,p[i]/pk-1)}
+function xRisk(c,any){if((XM.rng==='3Y'&&!any)||!c.d||!c.w||c.d.includes(null)||c.w.includes(null))return {vol:c.vol,sh:c.sh,dd:c.dd};const {ka,i0,ppy}=xWin(),p=c[ka].slice(i0),f=c['f'+ka]?c['f'+ka].slice(i0):p/* a portfolio at fixed percentages */,rf=XM.d.rf?XM.d.rf[ka].slice(i0):null;
+  const r=[],ex=[];let pk=p[0],dd=0;for(let i=1;i<p.length;i++){const x=f[i]/f[i-1]-1;r.push(x);ex.push(x-(rf?rf[i]/rf[i-1]-1:0));pk=Math.max(pk,p[i]);dd=Math.min(dd,p[i]/pk-1)}
   if(r.length<4)return {vol:c.vol,sh:c.sh,dd:c.dd};const mean=a=>a.reduce((x,y)=>x+y,0)/a.length,sd=a=>{const m=mean(a);return Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/(a.length-1))};
   const v=sd(r);return {vol:v*Math.sqrt(ppy),sh:v>0?mean(ex)*ppy/(v*Math.sqrt(ppy)):0,dd}}
 const xRngLbl=()=>XM.rng==='3Y'?'3 years':XRWORD[XM.rng].replace(/^over (the last )?/,'').replace(/^since /,'since ');
@@ -3249,12 +3260,13 @@ function xinMix(p,ws){const ok=x=>{const d=XIN[x.t];return d&&d.self&&d.self.r&&
   const same=k=>W.every(x=>x.d[k+'d']&&d0[k+'d']&&x.d[k+'d'].length===d0[k+'d'].length&&x.d[k+'d'][x.d[k+'d'].length-1]===d0[k+'d'][d0[k+'d'].length-1]);
   const mixS=k=>{if(!same(k)||!W.every(x=>x.d.self[k]&&x.d.self[k].length===d0.self[k].length&&!x.d.self[k].includes(null)&&x.d.self[k][0]>0))return null;
     return d0.self[k].map((_,i)=>Math.round(10000*W.reduce((a,x)=>a+x.w*x.d.self[k][i]/x.d.self[k][0],0)))};
-  const sd=mixS('d'),sw=mixS('w');let vol=null,sh=null,dd=null,r3=r[5];
+  const mixF=(k,on)=>on?xFixed(W.map(x=>x.w),W.map(x=>x.d.self[k])):null;
+  const sd=mixS('d'),sw=mixS('w'),fd=mixF('d',sd),fw=mixF('w',sw);let vol=null,sh=null,dd=null,r3=r[5];
   if(sw&&d0.wd&&d0.wd.length>4){const rf=d0.rf&&d0.rf.w&&d0.rf.w.length===sw.length?d0.rf.w:null,ret=[],ex=[];let pk=sw[0],m=0;
-    for(let i=1;i<sw.length;i++){const x=sw[i]/sw[i-1]-1;ret.push(x);ex.push(x-(rf?rf[i]/rf[i-1]-1:0));pk=Math.max(pk,sw[i]);m=Math.min(m,sw[i]/pk-1)}
+    for(let i=1;i<sw.length;i++){const x=fw[i]/fw[i-1]-1;ret.push(x);ex.push(x-(rf?rf[i]/rf[i-1]-1:0));pk=Math.max(pk,sw[i]);m=Math.min(m,sw[i]/pk-1)}
     const yrs=(Date.parse(d0.wd[d0.wd.length-1])-Date.parse(d0.wd[0]))/(365.25*864e5),ppy=ret.length/yrs,mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
     const mu=mean(ret),v=Math.sqrt(ret.reduce((a,y)=>a+(y-mu)**2,0)/(ret.length-1));vol=v*Math.sqrt(ppy);sh=v>0?mean(ex)*ppy/vol:0;dd=m;r3=Math.pow(sw[sw.length-1]/sw[0],1/yrs)-1;r[5]=r3}
-  const self={t:p.name,ts:'mix',n:'Your portfolio',er:pfER(p),r,vol,sh,dd,r3,d:sd,w:sw};
+  const self={t:p.name,ts:'mix',n:'Your portfolio',er:pfER(p),r,vol,sh,dd,r3,d:sd,w:sw,fd,fw};
   /* the same stock in two funds becomes one tile. Its share at the start of each period comes from each ETF's SEC
      reports (pw), or for an ETF without them, from today's share moved back with prices; 3Y returns are per year,
      so they're turned into the full 3-year move (f3) before mixing */
@@ -3284,6 +3296,8 @@ function xPoolLoad(){if(!XPOOLL)XPOOLL=fetch('data/pool.json').then(r=>{if(!r.ok
     const nr=new Float64Array(N);for(let k=0;k<N;k++){let a=0;for(let i=0;i<L;i++){const v=q[k*L+i];a+=v*v}nr[k]=Math.sqrt(a)}
     j.q=q;j.nr=nr;j.N=N;j.L=L;j.ix={};j.t.forEach((t,k)=>j.ix[t]=k);XPOOL=j;return j}).catch(e=>{XPOOLL=null;throw e});return XPOOLL}
 function xUserErr(m){const e=new Error(m);e.user=1;return e}
+/* one line for a mix kept at its percentages at every point (w: shares adding to 1, S: each ETF's prices on the same dates) */
+function xFixed(w,S){if(S.some(a=>!a||a.includes(null)||a.includes(undefined)))return null;const o=[10000];for(let i=1;i<S[0].length;i++)o.push(o[i-1]*(1+w.reduce((a,x,k)=>a+x*(S[k][i]/S[k][i-1]-1),0)));return o}
 async function xPfAlt(p){const ws=weights(p);
   const P=await xPoolLoad(),day=dt=>dayOnOrBefore(Date.parse(dt+'T00:00:00Z'));
   if(ws.some(x=>x.t==='TPS'))throw xUserErr('This portfolio includes TPS, the 12% Solution strategy, which isn\'t a fund, so it can\'t be compared.');
@@ -3295,13 +3309,14 @@ async function xPfAlt(p){const ws=weights(p);
   const L=P.L,pr=new Float64Array(L);let mu=0;for(let i=0;i<L;i++){pr[i]=wv[i+1]/wv[i]-1;mu+=pr[i]}mu/=L;let pn=0;for(let i=0;i<L;i++){pr[i]-=mu;pn+=pr[i]*pr[i]}pn=Math.sqrt(pn);
   const corr=new Float64Array(P.N);for(let k=0;k<P.N;k++){let a=0;const o=k*L;for(let i=0;i<L;i++)a+=pr[i]*P.q[o+i];corr[k]=pn>0&&P.nr[k]>0?a/(pn*P.nr[k]):0}
   /* the portfolio's own numbers, the same way the nightly update works them out for an ETF */
-  const dr=[],ex=[];let pk=V[s0],dd=0;const hasRf=HAS('SHY');
-  for(let i=s0+1;i<=iL;i++){if(V[i]==null||V[i-1]==null)continue;const x=V[i]/V[i-1]-1;dr.push(x);const a=hasRf?pxd('SHY',i):null,b=hasRf?pxd('SHY',i-1):null;ex.push(x-(a!=null&&b!=null?a/b-1:0));pk=Math.max(pk,V[i]);dd=Math.min(dd,V[i]/pk-1)}
+  const F=fwd(p,s0),dr=[],ex=[];let pk=V[s0],dd=0;const hasRf=HAS('SHY');
+  for(let i=s0+1;i<=iL;i++){if(V[i]==null||V[i-1]==null)continue;const x=F[i]/F[i-1]-1;dr.push(x);const a=hasRf?pxd('SHY',i):null,b=hasRf?pxd('SHY',i-1):null;ex.push(x-(a!=null&&b!=null?a/b-1:0));pk=Math.max(pk,V[i]);dd=Math.min(dd,V[i]/pk-1)}
   const mean=a=>a.reduce((x,y)=>x+y,0)/a.length,m0=mean(dr),sdv=Math.sqrt(dr.reduce((a,y)=>a+(y-m0)**2,0)/(dr.length-1)),vol=sdv*Math.sqrt(252),sh=vol>0?mean(ex)*252/vol:0;
   const yrs=(D.ms[iL]-D.ms[s0])/(365.25*864e5),r3=Math.pow(V[iL]/V[s0],1/yrs)-1;let m3=0;for(let k=0;k<10;k++)m3+=V[iL-k]/V[iL-k-63]-1;m3/=10;
   const r=[1,3,6,'ytd',12].map(m=>periodRetD(s=>bhdRet(p,s),m)).concat([r3]);
   const rel=dt=>{const v=V[day(dt)];return v==null?null:Math.round(v/V[iL]*10000)};
-  const self={t:p.name,ts:'mix',n:'Your portfolio · '+ws.map(x=>x.t+' '+xw(x.w)).join(', '),er:pfER(p),r,r3,vol,sh,dd,m3,d:P.dd.map(rel),w:P.wd.map(rel)};
+  const fix=a=>xFixed(ws.map(x=>x.w),ws.map(x=>a.map(dt=>pxd(x.t,day(dt)))));
+  const self={t:p.name,ts:'mix',n:'Your portfolio · '+ws.map(x=>x.t+' '+xw(x.w)).join(', '),er:pfER(p),r,r3,vol,sh,dd,m3,d:P.dd.map(rel),w:P.wd.map(rel),fd:fix(P.dd),fw:fix(P.wd)};
   /* the same four rules as for a single ETF */
   const mem=new Set(ws.map(x=>x.t)),rows=[];for(let k=0;k<P.N;k++)if(!mem.has(P.t[k]))rows.push(k);
   const rb=r3,bv=vol,mb=m3,R3=P.r3,VO=P.vol,SH=P.sh,M3=P.m3,sg=0.9*sh,flr=rb>0?0.9*rb:rb;
