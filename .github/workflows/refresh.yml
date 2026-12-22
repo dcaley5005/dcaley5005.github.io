@@ -150,6 +150,9 @@ jobs:
           # main may have moved while this ran (a site push or the SEC update), so catch up before pushing
           git diff --cached --quiet || (git commit -m "Update ETF list and fund details" && git pull --rebase origin main && git push)
 
+      - name: Pick same-purpose funds and cheaper twins
+        run: python3 scripts/purpose.py _site/portfolio-lab/data || echo "::warning::purpose.json didn't build; Compare shows its other groups only"
+
       - name: Save the built site for UI-only deploys
         uses: actions/upload-artifact@v4
         with:
