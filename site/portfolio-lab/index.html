@@ -77,6 +77,7 @@ header.top{display:flex;justify-content:space-between;align-items:flex-end;gap:2
 .info{width:22px;height:22px;border:0;padding:0;border-radius:50%;background:transparent;color:var(--faint);display:inline-flex;align-items:center;justify-content:center;flex:none;vertical-align:middle}
 .info:hover,.info[aria-expanded="true"]{color:var(--ink);background:var(--pill)}
 .info svg{width:15px;height:15px}
+@media (pointer:coarse){.info{position:relative}.info::after{content:"";position:absolute;inset:-10px -5px}}
 .pop{position:fixed;z-index:90;width:min(340px,calc(100vw - 32px));background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:14px 16px;font-size:14px;line-height:1.5;text-transform:none;letter-spacing:0;font-weight:400;text-align:left;white-space:normal}
 .pop h3{margin:0 0 6px;font-family:Newsreader,Georgia,serif;font-size:19px;font-weight:600}
 .pop .lbl{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:8px;display:block}
@@ -928,7 +929,12 @@ header.top{display:none!important}
   .xfe{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:-3px;opacity:.85}
   .xfcap{font-size:12.5px;line-height:1.35;color:var(--ink2);margin-top:2px;white-space:normal;overflow-wrap:anywhere}
   .xfc .xrk{overflow:hidden}.xfch .xhero .u{white-space:nowrap}
-  .xfca .xacts .xic{width:28px!important;height:28px!important;border-radius:8px}.xfca .xacts .xic svg{width:16px;height:16px}}
+  /* narrow column: plain icons, and Holdings gets the extra width so its label always has room */
+  .xpopdock .xfca .xacts,.xfca .xacts{grid-template-columns:minmax(max-content,1.25fr) minmax(min-content,1fr)}
+  .xpopdock .xfca .xacts .xadd,.xfca .xacts .xadd{white-space:normal;line-height:1.1;text-align:left}
+  .xfca .xacts>*{justify-content:center!important;gap:6px!important;padding:8px!important}
+  .xfca .xacts .xic,.xfca .xacts .xadic{width:18px!important;height:18px!important;background:none!important;border:0!important;box-shadow:none!important}
+  .xfca .xacts .xic svg,.xfca .xacts .xadic svg{width:18px;height:18px}}
 @media (max-width:700px){.xtabab{display:inline-flex!important}
   .xmh{position:relative}.xmh h2{padding-right:56px}#xmClose{position:absolute;top:12px;right:16px}.xmhr{margin-top:11px}
   .xmhr .xtabs{display:flex;flex-wrap:nowrap;width:100%;gap:6px}.xmhr .xtab{flex:1 1 auto;justify-content:center;white-space:nowrap;padding:0 8px;min-height:42px;font-size:14px;gap:6px}.xmhr .xtab svg{display:none}
@@ -2256,13 +2262,19 @@ function showPop(btn){const L=S.sel;const pop=$('pop');
   if(btn.dataset.hold){const h=holdHTML(btn.dataset.hold);if(!h)return;pop.innerHTML=h}
   else{const d=INFO[btn.dataset.info];if(!d)return;if(d.sec){pop.innerHTML=`<h3>${esc(d.t(L))}</h3>`+d.sec(L).map(([h,t])=>`<span class="lbl">${esc(h)}</span><p>${esc(t)}</p>`).join('')}else pop.innerHTML=`<h3>${esc(d.t(L))}</h3><span class="lbl">What it is</span><p>${esc(d.w(L))}</p><span class="lbl">How it's calculated</span><p>${esc(d.h(L))}</p><span class="lbl">Why it matters</span><p>${esc(d.y(L))}</p>`}
   pop.hidden=false;if(popFor&&popFor!==btn)popFor.setAttribute('aria-expanded','false');popFor=btn;btn.setAttribute('aria-expanded','true');
+  /* never cover the button: below, above, beside it, else the roomier side with its own scroll */
+  pop.style.maxHeight='';pop.style.overflowY='';
   const r=btn.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight,vw=window.innerWidth,vh=window.innerHeight;
-  let left=Math.min(vw-pw-16,Math.max(16,r.left+r.width/2-pw/2));let top=r.bottom+8;if(top+ph>vh-12)top=Math.max(12,r.top-ph-8);
+  const dn=vh-12-r.bottom-8,up=r.top-8-12;
+  let left=Math.min(vw-pw-16,Math.max(16,r.left+r.width/2-pw/2)),top;
+  if(ph<=dn)top=r.bottom+8;else if(ph<=up)top=r.top-ph-8;
+  else if(ph<=vh-24&&(r.left-8-pw>=16||r.right+8+pw<=vw-16)){left=r.left-8-pw>=16?r.left-8-pw:r.right+8;top=Math.max(12,Math.min(vh-12-ph,r.top+r.height/2-ph/2))}
+  else{const h=Math.max(120,dn,up);pop.style.maxHeight=h+'px';pop.style.overflowY='auto';top=dn>=up?r.bottom+8:Math.max(12,r.top-8-Math.min(ph,h))}
   pop.style.left=left+'px';pop.style.top=top+'px'}
 function hidePop(){if(popPinned)return;$('pop').hidden=true;if(popFor)popFor.setAttribute('aria-expanded','false');popFor=null}
-document.addEventListener('mouseover',e=>{const b=e.target.closest('.info,.pname');if(b&&!popPinned)showPop(b)});
+document.addEventListener('mouseover',e=>{if(XTOUCH)return;/* a tap fakes a hover first; the click below handles it */const b=e.target.closest('.info,.pname');if(b&&!popPinned)showPop(b)});
 document.addEventListener('mouseout',e=>{const b=e.target.closest('.info,.pname');if(b&&!b.contains(e.relatedTarget))hidePop()});
-document.addEventListener('focusin',e=>{const b=e.target.closest('.info,.pname');if(b)showPop(b)});
+document.addEventListener('focusin',e=>{if(XTOUCH)return;const b=e.target.closest('.info,.pname');if(b)showPop(b)});
 document.addEventListener('focusout',e=>{if(e.target.closest('.info,.pname')){popPinned=false;hidePop()}});
 window.addEventListener('scroll',()=>{if(popFor&&!$('pop').hidden){const r=popFor.getBoundingClientRect();if(r.bottom<0||r.top>window.innerHeight){popPinned=false;hidePop()}else showPop(popFor)}},{passive:true});
 
