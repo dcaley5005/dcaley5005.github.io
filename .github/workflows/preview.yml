@@ -11,6 +11,7 @@ on:
     paths:
       - "site/portfolio-lab/index.html"
       - "scripts/make_preview.py"
+      - "scripts/purpose.py"
       - "scripts/add_preview.sh"
       - ".github/workflows/preview.yml"
   workflow_dispatch:
@@ -43,6 +44,9 @@ jobs:
           if_no_artifact_found: fail
           # the backup run that the gate skips still counts as a success but has no site, so look past it
           search_artifacts: true
+
+      - name: Pick same-purpose funds and cheaper twins
+        run: python3 scripts/purpose.py _site/portfolio-lab/data || echo "::warning::purpose.json didn't build; Compare shows its other groups only"
 
       - name: Live page from main, preview page from this branch
         run: |

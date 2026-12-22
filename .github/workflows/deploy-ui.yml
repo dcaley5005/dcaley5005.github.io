@@ -43,6 +43,9 @@ jobs:
           search_artifacts: true
 
       # Swap in the page this push changed; everything else is the refresh's output, untouched.
+      - name: Pick same-purpose funds and cheaper twins
+        run: python3 scripts/purpose.py _site/portfolio-lab/data || echo "::warning::purpose.json didn't build; Compare shows its other groups only"
+
       - name: Swap in the new page
         run: cp site/portfolio-lab/index.html _site/portfolio-lab/index.html
 
