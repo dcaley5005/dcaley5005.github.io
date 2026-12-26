@@ -1017,7 +1017,7 @@ header.top{display:none!important}
 @media (min-width:701px) and (max-width:1000px){.xphk{display:block;margin-top:12px}.xphh{display:none}
   .xphk .xkey{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:8px;margin:0;padding:0;border:0}.xphk .xkh,.xphk .xkg,.xphk .xbestgo{display:none}
   .xphk .xcats{display:contents}}
-.xcats{display:none}
+.xcats{display:none}.xrest .xcats{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}.xcard.xrest{padding:14px}.xrest .xcat{flex:none}.xrest .xlgd{flex:1;display:flex;flex-direction:column;min-height:0}.xrest .xlgr{flex:1 1 0;min-height:36px;max-height:140px;--panel:var(--panel2)}.xrest .xcat{background:var(--panel)}.xrest .xcat[data-xk="best"]{background:color-mix(in srgb,var(--pos) 11%,var(--panel2))}
 .xcat{--c:var(--pos);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 8px;align-items:center;min-width:0;border:1px solid var(--line);background:var(--panel2);border-radius:13px;padding:9px 12px;font-family:"IBM Plex Sans",sans-serif;color:var(--ink);text-align:left;cursor:pointer;transition:border-color .15s}.xcat:hover{border-color:var(--muted)}
 .xcat>b{font:700 18px/1.2 "IBM Plex Mono",monospace}.xcat>strong{font-size:17px;line-height:1.2;font-weight:600;text-align:right;white-space:nowrap}.xcat>strong.up{color:var(--pos)}.xcat>em{font-style:normal;font-size:12px;line-height:1.3;color:var(--muted);text-align:right;white-space:nowrap}
 .xcat>span{justify-self:start;font-weight:600;font-size:10px;line-height:1;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 50%,transparent);background:color-mix(in srgb,var(--c) 14%,transparent);border-radius:99px;padding:4px 7px}
@@ -1033,6 +1033,8 @@ header.top{display:none!important}
 .xdots .xpt{transition:opacity .25s}.xdots.hk .xpt{opacity:.14}.xdots.hk .xpt text{opacity:1}.xdots.hk .xpt.lit,.xdots.hk .xpt.on{opacity:1}
 @media (prefers-reduced-motion:reduce){.xlgr,.xrib,.xrib path,.xdots .xpt{transition:none}}
 @media (min-width:800px) and (max-width:1000px) and (max-height:639px){.xlgd{gap:0;padding-top:4px}.xlgr{min-height:30px;font-size:14px}.xlgr i{display:none}.xrib{top:2px;height:calc(100% - 4px)}.xcat{padding:6px 12px;row-gap:4px}}
+/* an upright tablet: the two cards share a row, the list is one column, and the chart grows into the room left (XTALL) */
+@media (min-width:701px) and (max-width:1000px) and (min-height:901px){.xphk .xkey{grid-template-columns:1fr 1fr}.xphk .xcat[data-xk="best"]{grid-column:auto}.xphk .xcat:only-of-type{grid-column:1/-1}.xphk .xlgd{display:flex;flex-direction:column}}
 /* an unfolded phone: chart on the left, picks and shapes on the right, no scrolling. Same test as XSIDE(); the legend adds what each shape means when there is height for it */
 @media (min-width:800px) and (max-width:1000px) and (min-height:480px) and (max-height:900px){#xmBody:has(>.xphk){display:grid;grid-template-columns:minmax(0,1fr) 262px;gap:16px;align-items:start;align-content:start}#xmBody:has(>.xphk)>*{grid-column:1/-1}
   #xmBody:has(>.xphk)>.xtop{grid-column:1;min-width:0;margin:0}#xmBody>.xphk{grid-column:2;margin:0}
@@ -1045,11 +1047,7 @@ header.top{display:none!important}
 .xkr[data-xk="pur"]{grid-column:1/-1}.xkr i{font-style:normal;color:var(--muted)}
 .xtwin{border-color:color-mix(in srgb,var(--xp) 50%,var(--line));background:color-mix(in srgb,var(--xp) 8%,var(--panel2))}.xtwin:hover{border-color:var(--xp);background:color-mix(in srgb,var(--xp) 13%,var(--panel2))}
 .xtwin .xbadge{color:var(--xp);background:var(--xpBg);border-color:color-mix(in srgb,var(--xp) 45%,transparent)}.xtwin .xbgo{color:var(--xp)!important}
-/* beside the chart there is less height: the twin takes one line and the purpose shares a row */
-.xcdock .xkg{display:flex;flex-wrap:wrap;column-gap:24px}.xcdock .xkr{white-space:nowrap}.xcdock .xtwin .xbw{display:none}
-.xtwin .xbgo.sv,.xcdock .xtwin .xbgo:not(.sv){display:none}.xcdock .xtwin .xbgo.sv{display:inline}
-.xcdock .xkey .xbestgo{padding-top:5px;padding-bottom:5px}.xcdock .xtwin{margin-top:6px}
-@media (max-height:860px){.xcdock .xbestgo:has(+.xtwin) .xbw{display:none}.xcdock .xtwin{margin-top:6px}}
+.xtwin .xbgo.sv{display:none}
 .xbestgo>b{font:700 22px "IBM Plex Mono",monospace}.xbestgo .xbn{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.xbestgo .xbw{font-size:13.5px;color:var(--ink)}
 #xmBody .xpt.xbestpt{animation:xbestp 1.8s ease-in-out infinite}@keyframes xbestp{0%,100%{filter:drop-shadow(0 0 0 transparent)}50%{filter:drop-shadow(0 0 7px var(--pos))}}@media (prefers-reduced-motion:reduce){#xmBody .xpt.xbestpt{animation:none;filter:drop-shadow(0 0 5px var(--pos))}}
 .xidock .xcard .xnoline{flex:1 1 auto}
@@ -1317,7 +1315,11 @@ tr.xecho>td{background:var(--accentBg);transition:background .2s}
 .xpopdock{flex:1 1 auto;display:flex;min-width:0}
 .xpopdock .xcard{flex:1 1 auto;height:100%;min-height:0}
 .xfacex{display:none;position:absolute;top:12px;right:12px;z-index:5;width:36px;height:36px;border-radius:50%;border:1px solid var(--inputLine);background:var(--panel);color:var(--ink);align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
-.xpopdock .xfacex{display:flex}
+.xpopdock .xfacex,#xCardDock .xcard:not(.xflipcard)>.xfacex,#xCardDock .xface.fr>.xfacex{display:flex}#xCardDock .xface.fr .xch{padding-right:44px}
+/* short, wide screens (an iPad on its side, a small laptop): the picked card fits without scrolling */
+@media (min-width:1001px) and (max-height:870px){#xCardDock .xacts{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none}#xCardDock .xacts>*{margin:0!important;height:46px!important;min-width:0;padding:6px!important;font-size:14px!important;justify-content:center;white-space:nowrap}#xCardDock .xacts .xic,#xCardDock .xacts .xadic,#xCardDock .xacts .xfliparr{display:none!important}}
+@media (min-width:1001px) and (max-height:760px){#xCardDock .xface.fr{gap:8px;padding:12px 14px}#xCardDock .xface.fr .xfdesc:not(.open){-webkit-line-clamp:1}}
+@media (min-width:1001px) and (max-height:700px){#xCardDock .xface.fr .xfdesc,#xCardDock .xface.fr .xmore{display:none}#xCardDock .xface.fr{gap:7px}}
 .xpopdock .xface.fr .xch{padding-right:48px}
 @media (max-width:1000px){#xmBody .xlegend{display:none}}
 .xftile{position:absolute;border-radius:8px;padding:7px 9px;overflow:hidden;color:#14181d;display:flex;flex-direction:column;gap:1px}
@@ -3044,9 +3046,14 @@ function ph0(){return innerWidth<=1000}
 const XSIDE=()=>matchMedia('(min-width:800px) and (max-width:1000px) and (min-height:480px) and (max-height:900px)').matches;
 /* side by side, the chart takes the height that is left under the header */
 const XSIDEP=()=>Math.min(innerWidth*.94,innerWidth-24)-58-278-22,XSIDEW=()=>Math.round(XSIDEP()*1.06);
-const XSIDEH=()=>Math.round(Math.max(250,Math.min(550,(($('xm').querySelector('.xmd').clientHeight||innerHeight-24)-75-38-50)*1.06-20)));
+/* the pop-up's own header: two lines when a name is long */
+const XHEADH=()=>{const h=$('xm').querySelector('.xmh');return Math.max(75,h?h.offsetHeight:0)};
+const XSIDEK=()=>XSIDE()?'s'+XSIDEW()+'x'+XSIDEH():XTALL()?'t'+XTALLH():'';
+const XTALL=()=>innerWidth>700&&innerWidth<=1000&&innerHeight>900;
+const XTALLH=()=>Math.round(Math.max(300,Math.min(620,(Math.min(innerHeight-24,1000)-XHEADH()-38-474)*640/(Math.min(innerWidth*.94,innerWidth-24)-78))));
+const XSIDEH=()=>Math.round(Math.max(250,Math.min(550,(($('xm').querySelector('.xmd').clientHeight||innerHeight-24)-XHEADH()-38-50)*1.06-20)));
 function xChart(d){const s=d.self,seen=new Set();const pts=[{...s,k:'self'}].concat((d.pur||[]).map(c=>({...c,k:'pur'})),d.same.map(c=>({...c,k:'same'})),(d.closest||[]).map(c=>({...c,k:'same'})),d.div.map(c=>({...c,k:'div'})),(d.mom||[]).map(c=>({...c,k:'mom'})),(d.own||[]).map(c=>({...c,k:'own'}))).filter(p=>!seen.has(p.t)&&seen.add(p.t));
-  let W=ph0()?(innerWidth<=700?370:XSIDE()?XSIDEW():640):1000;const ph=ph0(),H=ph?(XSIDE()?XSIDEH():innerWidth>700&&innerHeight<700?255:300):(XM.chH||270);if(!ph){const mw=innerWidth>=1880?Math.min(1640,innerWidth*.88):Math.min(1480,innerWidth*.94),lw=Math.max(330,Math.min(460,(mw-56)*.32)),fw=mw-56-lw-24-20,lf=mw-56-330-24-20;W=Math.round(1000*fw/lf)}const L=56,R=W-10,T=16,Bm=H-44;const vs=pts.map(p=>p.vol),rs=pts.map(p=>p.r3);
+  let W=ph0()?(innerWidth<=700?370:XSIDE()?XSIDEW():640):1000;const ph=ph0(),H=ph?(XSIDE()?XSIDEH():XTALL()?XTALLH():innerWidth>700&&innerHeight<700?255:300):(XM.chH||270);if(!ph){const mw=innerWidth>=1880?Math.min(1640,innerWidth*.88):Math.min(1480,innerWidth*.94),lw=Math.max(330,Math.min(460,(mw-56)*.32)),fw=mw-56-lw-24-20,lf=mw-56-330-24-20;W=Math.round(1000*fw/lf)}const L=56,R=W-10,T=16,Bm=H-44;const vs=pts.map(p=>p.vol),rs=pts.map(p=>p.r3);
   const nice=(lo,hi,n)=>{const st=Math.pow(10,Math.floor(Math.log10((hi-lo)/n||0.01)));const step=[1,2,2.5,5,10].map(m=>m*st).find(x=>(hi-lo)/x<=n)||st*10;return [Math.floor(lo/step)*step,Math.ceil(hi/step)*step,step]};
   /* axes hug the shapes: a little room on each side (more on the right and top for labels), ticks at a round step */
   const tick=(lo,hi,n)=>{const raw=(hi-lo)/n,p=Math.pow(10,Math.floor(Math.log10(raw)));return [1,2,5,10].map(m=>m*p).find(x=>x>=raw)};
@@ -3075,16 +3082,17 @@ function xChart(d){const s=d.self,seen=new Set();const pts=[{...s,k:'self'}].con
   return `<figure class="xfig"><div class="xfigt">Return vs. risk over the last 3 years</div><svg viewBox="0 0 ${W} ${H+20}" role="img" aria-label="Return versus risk over the last 3 years">${g}${zone}<g font-family="IBM Plex Sans,sans-serif" font-size="16" font-weight="700" fill="var(--ink)"><text x="${L}" y="${H+15}">Risk</text><text transform="translate(16 ${Bm}) rotate(-90)">Return</text></g><g stroke="var(--ink2)" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".75"><line x1="${L+46}" y1="${H+10}" x2="${R-2}" y2="${H+10}"/><path d="M${R-11} ${H+4}L${R-2} ${H+10}L${R-11} ${H+16}"/><line x1="10" y1="${Bm-66}" x2="10" y2="${T+2}"/><path d="M4 ${T+11}L10 ${T+2}L16 ${T+11}"/></g><g class="xdots">${dots}</g></svg><div class="xtip" id="xChartTip" hidden></div></figure>`}
 function xFind(t){const d=XM.d;if(!d||!d.self)return null;if(d.self.t===t)return {...d.self,k:'self'};if(t==='~rest'&&XM.tab==='in'){if(!d.rest)return null;const q={t,k:'rest',lbl:'Everything else',...xRestSeries(d)};return q.d&&q.w?{...q,...xRisk(q,true)}:q}if(typeof t==='string'&&t.startsWith('~g:')&&XM.tab==='in')return xGroup(d,t);if(XM.tab==='in'){const c=(d.top||[]).find(x=>x.t&&x.t===t);return c?{...c,...(XSTK[t]||{}),k:'hold'}:null}for(const [arr,k] of [[d.pur||[],'pur'],[d.twin||[],'twin'],[d.same,'same'],[d.closest||[],'same'],[d.div,'div'],[d.mom||[],'mom'],[d.own||[],'own']]){const c=arr.find(x=>x.t===t);if(c)return {...c,k}}return null}
 function xChartTip(t,on){if(!on&&XM.sel){t=XM.sel;on=true}
-  /* with nothing picked, the side shows the portfolio itself, with a key for the shapes */
+  /* with nothing picked, the side shows the picks and what each shape means, like the foldables */
   let rest=false;if(!on&&!ph0()&&XM.d&&XM.d.self&&XM.tab==='alt'){t=XM.d.self.t;on=true;rest=true}
   const leg=document.querySelector('#xmBody .xlegend'),wdock=$('xCardDock'),pop=$('xCardPop'),pdock=$('xPopDock'),mob=ph0()&&!!pdock,dock=mob?pdock:wdock,svg=document.querySelector('#xmBody .xfig svg');const p=on?xFind(t):null;
   if(svg){svg.querySelectorAll('.xpt').forEach(g=>g.classList.toggle('pinned',!!XM.sel&&g.dataset.xt===XM.sel));const bt=rest&&xBestT(XM.d);svg.querySelectorAll('.xpt').forEach(g=>g.classList.toggle('xbestpt',!!bt&&g.dataset.xt===bt))}
   const ptS=k=>k?`#xmBody .xfig .xpt[data-xt="${CSS.escape(k.split('|')[0])}"]`:'';
   if(!dock||!leg||!p){if(wdock&&!wdock.hidden){wdock.hidden=true;wdock.innerHTML='';wdock.dataset.t='';wdock._drawn=null}if(pop&&!pop.hidden){xPopOut(pop,xSrcRect(pop.dataset.src));pop.hidden=true;if(pdock){pdock.innerHTML='';pdock.dataset.t='';pdock._drawn=null}}if(leg)leg.classList.remove('showcard');xMatchH();return xTipBase(t,on)}
   xTipBase(t,false);if(svg){svg.querySelector('.xdots').classList.toggle('xfade',!rest);svg.querySelectorAll('.xpt').forEach(g=>g.classList.toggle('on',!rest&&g.dataset.xt===t))}
-  const dk=t+(rest?'|rest':''),wasT=dock.dataset.t,wasHid=mob?pop.hidden:wdock.hidden;let chg=false;if(dock.dataset.t!==dk){chg=true;XM.restKey=p.k==='self'&&XM.tab==='alt';dock.innerHTML=p.k==='self'?xSelfCard(XM.d.self):xCard(p,XM.d.self,p.k,true);XM.restKey=false;dock.dataset.t=dk;if(mob)xSplit(dock)}dock.firstElementChild.classList.toggle('hl',XM.sel===t);if(mob)pop.hidden=false;else{wdock.hidden=false;leg.classList.add('showcard')}
+  const dk=t+(rest?'|rest':''),wasT=dock.dataset.t,wasHid=mob?pop.hidden:wdock.hidden;let chg=false;if(dock.dataset.t!==dk){chg=true;dock.innerHTML=rest?xPicksCard():p.k==='self'?xSelfCard(XM.d.self):xCard(p,XM.d.self,p.k,true);dock.dataset.t=dk;if(mob)xSplit(dock)}dock.firstElementChild.classList.toggle('hl',XM.sel===t);if(mob)pop.hidden=false;else{wdock.hidden=false;leg.classList.add('showcard')}
   {const clk=XM.sel===t&&dock._selDrawn!==t;if(XM.sel!==t)dock._selDrawn=null;if(chg||clk)xDrawCard(dock,dk,mob&&wasHid?260:80,clk);if(clk)dock._selDrawn=t}
-  if(mob){const sel=XM.popSrc||ptS(dk);XM.popSrc=null;if(wasHid||chg)pop.dataset.src=sel;if(wasHid&&!XREDUCE.matches&&pop.animate){pop.animate([{opacity:0},{opacity:1}],{duration:200,easing:'ease-out'});xGrowIn(dock.firstElementChild,xSrcRect(sel))}}else if(!mob&&chg&&wasT&&!wasHid)xSwapIn(dock.firstElementChild);renderXMButtons();xDescFill(dock.firstElementChild);xMoreSync(dock);xMatchH();if(!mob&&XM.sel===t)xGrowModal()}
+  if(mob){const sel=XM.popSrc||ptS(dk);XM.popSrc=null;if(wasHid||chg)pop.dataset.src=sel;if(wasHid&&!XREDUCE.matches&&pop.animate){pop.animate([{opacity:0},{opacity:1}],{duration:200,easing:'ease-out'});xGrowIn(dock.firstElementChild,xSrcRect(sel))}}else if(!mob&&chg&&wasT&&!wasHid)xSwapIn(dock.firstElementChild);renderXMButtons();xDescFill(dock.firstElementChild);xMoreSync(dock);xMatchH();if(!mob&&XM.sel===t)xGrowModal();
+  /* beside the chart, an open card takes over from the lit kind; closing it brings the kind back */if(!mob){if(rest){if(XM.lit)xLight(XM.lit)}else if(svg)svg.querySelector('.xdots').classList.remove('hk')}}
 /* the card and the chart box share one height */
 function xMatchH(){const fig=document.querySelector('#xmBody .xfig'),dock=$('xCardDock'),c=dock&&!dock.hidden&&dock.firstElementChild;if(!fig||!c||ph0())return;const fr=c.querySelector('.xface.fr');let need=0;if(fr)need=fr.scrollHeight+(c.offsetHeight-fr.clientHeight);const h0=c.style.height?c.offsetHeight:0,h1=Math.max(fig.offsetHeight,need);c.style.height=h1+'px';
   /* late growth (the description arriving) eases in instead of jumping */if(h0&&Math.abs(h1-h0)>4&&c.animate&&!XREDUCE.matches)c.animate([{height:h0+'px'},{height:h1+'px'}],{duration:300,easing:'cubic-bezier(.3,0,.2,1)'})}
@@ -3122,6 +3130,7 @@ function xSparkMove(box,e){const d=XM.d,c=xFind(box.dataset.xsp),s=d.self;if(!c)
   tip.hidden=false;const bx=box.getBoundingClientRect();let tx=e.clientX-bx.left+12;if(tx+tip.offsetWidth>bx.width)tx=e.clientX-bx.left-tip.offsetWidth-12;tip.style.left=Math.max(0,tx)+'px';tip.style.top=(box.closest('.xfcc')?Math.max(-tip.offsetHeight-6,box.closest('.xfcc').querySelector('.xfchd').getBoundingClientRect().bottom-bx.top+6):-tip.offsetHeight-6)+'px'}
 function xSparkOut(box){const cr=box.querySelector('.xcross');if(cr)cr.style.display='none';const tip=box.querySelector('.xtip');if(tip)tip.hidden=true}
 function xSelfCard(s){if(XM.d&&XM.d.pf)return xSelfCard0(s,false);return xSelfCard0(s,true)}
+function xPicksCard(){return `<div class="xcard xrest">${xCats(XM.d,xBestT(XM.d))}</div>`}
 function xKey(){const d=XM.d;if(!d)return '';const b=xBestT(d);const seen=new Set([d.self.t]),on={};['pur','same','closest','div','mom','own'].forEach(k=>(d[k]||[]).forEach(c=>{if(!seen.has(c.t)){seen.add(c.t);on[k]=1}}));if(on.closest)on.same=1;const row=(k,svg,l,a)=>a&&a.length&&on[k]?`<div class="xkr" data-xk="${k}"><svg width="14" height="14" aria-hidden="true">${svg}</svg><span>${l}</span></div>`:'';
   return `<div class="xkey"><div class="xkh">The shapes on the chart</div><div class="xkg">${row('pur',`<path d="${XSTAR}" fill="var(--xp)"/>`,`Same objective${d.pk?` <i>· ${esc(d.pk)}</i>`:''}`,d.pur)}${row('same','<circle cx="7" cy="7" r="6" fill="var(--xs)"/>','Higher returns',d.same)}${row('div','<rect x="1" y="1" width="12" height="12" fill="var(--xd)"/>','Less risk',d.div)}${row('mom','<path d="M7 1L13 12H1Z" fill="var(--xm)"/>','Recent leaders',d.mom)}${row('own','<path d="M7 1L13 7L7 13L1 7Z" fill="var(--xo)"/>','Diversifier',d.own)}</div>
   ${b?(()=>{const c=xFind(b);const w=c?xBadge(c,d.self,c.k)[2]:'';return `<button type="button" class="xbestgo" data-xbest="${esc(b)}" title="${esc(NAMES[b]||b)}"><span class="xbt"><span class="xbadge g">Best Match</span><b>${esc(b)}</b><span class="xbgo">See why →</span></span><span class="xbw">${esc(w)}</span></button>`})():''}${xTwinHTML(d)}${xCats(d,b)}</div>`}
@@ -3141,7 +3150,7 @@ function xRibbon(k,a,s){const key=k==='mom'?'d':'w',f=k==='div'?x=>{let m=0;retu
   const ln=(q,col,w,o)=>`<polyline points="${q.join(' ')}" fill="none" stroke="${col}" stroke-width="${w}" opacity="${o}" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
   return `<svg class="xrib" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="xrb-${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--c)" stop-opacity=".42"/><stop offset="1" stop-color="var(--c)" stop-opacity="0"/></linearGradient></defs><path d="M${p.join('L')}L100,${e}L0,${e}Z" fill="url(#xrb-${k})"/>${ln(pt(B),'var(--muted)',1.2,.6)}${ln(p,'var(--c)',2.2,1)}</svg>`}
 /* light one kind of pick on the chart and dim the rest; the same row again, or the empty chart, brings them all back */
-function xLight(k){const lg=document.querySelector('#xmBody .xlgd'),g=document.querySelector('#xmBody .xfig .xdots');if(!lg||!g)return;
+function xLight(k){XM.lit=k;const lg=document.querySelector('#xmBody .xlgd'),g=document.querySelector('#xmBody .xfig .xdots');if(!lg||!g)return;
   [lg,g].forEach(x=>x.classList.toggle('hk',!!k));lg.querySelectorAll('.xlgr').forEach(b=>b.setAttribute('aria-pressed',b.dataset.xlg===k));
   g.querySelectorAll('.xpt').forEach(p=>p.classList.toggle('lit',!!k&&(p.dataset.xk===k||p.dataset.xt===XM.d.self.t)))}
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest||$('xm').hidden)return;const b=t.closest('#xmBody [data-xlg]');if(b)return xLight(b.getAttribute('aria-pressed')==='true'?null:b.dataset.xlg);
@@ -3152,7 +3161,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 function xSelfCard0(s,flip){const n=XM.d.same.length,m=XM.d.div.length,mo=XM.d.mom?XM.d.mom.length:null,ow=(XM.d.own||[]).length;
   const sp=xSpark(s,s,'var(--ink)',s.t).replace(/<polyline[^>]*stroke-dasharray="4 3"[^>]*\/>/,'').replace(/<span>┅[^<]*<\/span>/,'');
   const head=`<div class="xch"><div><b>${esc(s.t)}</b><span class="nm">${esc(s.n&&s.n!==s.t?s.n:NAMES[s.t]||'')}</span></div></div>`;
-  const main=`<p class="xfdesc" data-xdesc hidden></p>${xToggle()}${xHero(s,s,'self')}${sp}<div class="xrl xrlr">Risk · ${xRngLbl()}</div><div class="xrisk x3">${xRiskTiles(s,s,true)}</div>${XM.restKey?xKey():''}`;
+  const main=`<p class="xfdesc" data-xdesc hidden></p>${xToggle()}${xHero(s,s,'self')}${sp}<div class="xrl xrlr">Risk · ${xRngLbl()}</div><div class="xrisk x3">${xRiskTiles(s,s,true)}</div>`;
   const add='';
   if(!flip)return `<article class="xcard" data-xc="${esc(s.t)}" style="--xc:var(--ink)">${head}${main}${add}</article>`;
   return `<article class="xcard xflipcard" data-xc="${esc(s.t)}" style="--xc:var(--ink)"><div class="xflip"><div class="xflipin"><div class="xface fr">${xFaceX()}${head}${main}<div class="xacts">${xFlipBtn(0,s.t)}${add}</div></div><div class="xface bk">${xBackHTML(s)}</div></div></div></article>`}
@@ -3185,8 +3194,8 @@ function xSizeModal(){const md=$('xm').querySelector('.xmd'),h=$('xm').querySele
   /* open at the full height the screen allows, so the chart and card have room from the start and nothing grows later */
   md.style.height=Math.round(Math.min(innerHeight-24,1000))+'px'}
 function xSetGlance(gl){XM.hg=XHG();return gl}
-addEventListener('resize',()=>{if($('xm').hidden||!XM.d)return;xSizeModal();if(XM.tab==='in'){xinFitRow();xinPaint()}if(XHG()!==XM.hg||(XM.tab==='alt'&&!XM.sel&&ph0()&&XSIDE()+'|'+(XSIDE()?XSIDEW()+'x'+XSIDEH():0)!==XM.sideK))xRender()});
-function renderXM(){const b=$('xmBody');XM.sideK=XSIDE()+'|'+(XSIDE()?XSIDEW()+'x'+XSIDEH():0);renderXMFoot();XM.chH=null;xSizeModal();
+addEventListener('resize',()=>{if($('xm').hidden||!XM.d)return;xSizeModal();if(XM.tab==='in'){xinFitRow();xinPaint()}if(XHG()!==XM.hg||(XM.tab==='alt'&&!XM.sel&&ph0()&&XSIDEK()!==XM.sideK))xRender()});
+function renderXM(){const b=$('xmBody');XM.lit=null;XM.sideK=XSIDEK();renderXMFoot();XM.chH=null;xSizeModal();
   if(XM.err||!XM.d)xSetGlance('');
   if(XM.err){b.innerHTML=`<div class="xnote"><b>Nothing to show</b><span>${esc(XM.err)}</span></div>`;return}
   const d=XM.d;if(!d){b.innerHTML='<div class="xskel" style="height:70px"></div><div class="xskel" style="height:300px"></div><div class="xskel" style="height:260px"></div>';return}
@@ -3680,6 +3689,7 @@ document.addEventListener('click',e=>{{const q=e.target.closest('[data-xpf]');if
     if(XM.sel&&ph0()&&!$('xInPop')){const dk=$('xInDock'),B=$('xmBody');if(dk&&B){const r=dk.getBoundingClientRect(),b=B.getBoundingClientRect();if(r.top>b.bottom-120)B.scrollTo({top:B.scrollTop+(r.top-b.top)-80,behavior:XREDUCE.matches?'auto':'smooth'})}}return}}
   if(e.target.closest('[data-xclose]')){closeExplore();return}
   {const pp=$('xCardPop');if(pp&&!pp.hidden&&(e.target===pp||e.target.closest('[data-xpopx]'))){const t=XM.sel;XM.sel=null;xChartTip(t,false);return}}
+  if(e.target.closest('#xCardDock [data-xpopx]')){const t=XM.sel;XM.sel=null;xChartTip(t,false);return}
   {const ip=$('xInPop');if(ip&&!ip.hidden&&(e.target===ip||e.target.closest('#xInPop [data-xpopx]'))){const t=XM.sel;XM.sel=null;xinTip(t,false);return}}
   const a=e.target.closest('[data-xadd]');if(a&&!a.disabled){xToggleAdd(a.dataset.xadd);return}
   const g=e.target.closest('#xmBody [data-xrng],#xgMini [data-xrng],#xAbView [data-xrng]');if(g){xSetRange(g.dataset.xrng);return}
