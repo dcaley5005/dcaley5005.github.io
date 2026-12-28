@@ -1328,7 +1328,7 @@ tr.xecho>td{background:var(--accentBg);transition:background .2s}
 @media (min-width:1001px) and (max-height:700px){#xCardDock .xface.fr .xfdesc,#xCardDock .xface.fr .xmore{display:none}#xCardDock .xface.fr{gap:7px}}
 .xpopdock .xface.fr .xch{padding-right:48px}
 @media (max-width:1000px){#xmBody .xlegend{display:none}}
-.xftile{position:absolute;border-radius:8px;padding:7px 9px;overflow:hidden;color:#14181d;display:flex;flex-direction:column;gap:1px}
+.xftile{position:absolute;border-radius:8px;padding:7px 9px;overflow:hidden;display:flex;flex-direction:column;gap:1px}
 .xftile b{font-size:13.5px;line-height:1.25;display:block;overflow:hidden;padding-top:1px}.xftile b.one{white-space:nowrap;text-overflow:ellipsis}
 .xftile span{font-size:12px;opacity:.85;line-height:1.2;display:block;overflow:hidden;max-height:15px;white-space:nowrap;text-overflow:ellipsis}
 .xftile i{font-style:normal;font-size:12.5px;font-weight:600}
@@ -2986,36 +2986,30 @@ function xFlipBtn(back,t){return `<button type="button" class="xflipbtn" data-xf
 function xFaceX(){return `<button type="button" class="xfacex" data-xpopx="1" aria-label="Close card"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`}
 function xBackHTML(c){return `${xFaceX()}<button type="button" class="xgoback" data-xflip="1" aria-label="Back to returns and risk for ${esc(c.t)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg><span>Go back</span></button><div class="xbk-body" data-er="${c.er!=null?c.er:''}"><p class="xbk-load">Loading the holdings…</p></div>`}
 function xBackFill(card){xDescLoad();const body=card.querySelector('.xbk-body');if(!body||body.dataset.done)return;body.dataset.done='1';const t=card.dataset.xc;
-  xinLoad(t).then(d=>{const top=(d.top||[]).filter(c=>c.wt>0).sort((a,b)=>b.wt-a.wt),f=d.f||{};
+  Promise.all([xinLoad(t),xGrpLoad(t)]).then(([d])=>{const top=(d.top||[]).filter(c=>c.wt>0).sort((a,b)=>b.wt-a.wt),f=d.f||{};
     const fact=(k,v)=>v==null||v===''?'':`<div><span>${k}</span><b title="${esc(String(v))}">${esc(String(v))}</b></div>`;
     const ser=d.self&&d.self.er!=null?d.self.er:(body.dataset.er!==''?+body.dataset.er:null);
     body.innerHTML=`<div class="xch"><div><b>${esc(d.t)}</b><span class="nm">${esc(d.n||NAMES[d.t]||'')}</span></div></div>
     <div class="xbk-facts">${fact('Holdings',top.length?top.length+' stocks':null)}${fact('Fee',ser!=null?fmtER(ser):null)}${fact('Assets',f.aum?xMoney(f.aum):null)}${fact('Category',f.cat)}</div>
-    <div class="xseg" role="group" aria-label="Map view"><button type="button" data-xseg="ind" class="sel">Industries</button><button type="button" data-xseg="sec">Sectors</button><button type="button" data-xseg="stk">Top 10 stocks</button></div>
+    ${xToggle()}<div class="xseg" role="group" aria-label="Map view"><button type="button" data-xseg="ind" class="sel">Industries</button><button type="button" data-xseg="sec">Sectors</button><button type="button" data-xseg="stk">Top 10 stocks</button></div>
     <div class="xftm"></div>`;
     body._d=d;xTmPaint(body,'ind');xFitNow()}).catch(()=>{delete body.dataset.done;body.innerHTML=`<p class="xbk-load">Holdings aren't available for ${esc(t)} yet. They're added a slice at a time each night, so check back soon.</p>`})}
 /* hand-written lines for the biggest companies; everything else uses Yahoo's (data/desc.json, built nightly), then industry and sector */
 let XDS=null,XDSL=null;function xDescLoad(){if(!XDSL)XDSL=fetch('data/desc.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{XDS=j||{};return XDS});return XDSL}
 const XDESC={AAPL:'iPhone, Mac and services maker',MSFT:'Windows, Office and the Azure cloud',NVDA:'Chips that power AI and gaming',AMZN:'Online store and AWS cloud',GOOGL:'Google search, YouTube and Google Cloud',GOOG:'Google search, YouTube and Google Cloud',META:'Facebook, Instagram and WhatsApp',AVGO:'Chips and infrastructure software',TSLA:'Electric cars and batteries','BRK-B':'Insurance, railroads and energy under Warren Buffett','BRK.B':'Insurance, railroads and energy under Warren Buffett',JPM:'Largest US bank',LLY:'Drugmaker behind Mounjaro and Zepbound',V:'Card payments network',MA:'Card payments network',UNH:'Health insurer and care provider',XOM:'Oil and gas producer',JNJ:'Medicines and medical devices',WMT:'Discount stores and groceries',PG:'Household brands like Tide and Pampers',HD:'Home-improvement stores',COST:'Membership warehouse stores',ORCL:'Databases and cloud software',ABBV:'Drugmaker behind Humira and Skyrizi',BAC:'Large US bank',KO:'Soft drinks',PEP:'Snacks and soft drinks',CVX:'Oil and gas producer',MRK:'Drugmaker behind Keytruda',CSCO:'Networking equipment',AMD:'Computer and AI chips',CRM:'Sales and customer software',ADBE:'Photoshop and creative software',NFLX:'Streaming video',INTC:'Computer chips',WFC:'Large US bank',PM:'Cigarettes and smoke-free products',IBM:'IT services and software',TMO:'Lab equipment and services',QCOM:'Phone chips',ABT:'Medical devices and diagnostics',GE:'Jet engines',CAT:'Construction and mining machines',TXN:'Analog chips',PLTR:'Data-analysis software',DIS:'Theme parks, films and streaming',INTU:'TurboTax and QuickBooks',GS:'Investment bank',MS:'Investment bank and wealth manager',T:'Phone and internet service',VZ:'Phone and internet service',PFE:'Drugmaker',TSM:'Contract chipmaker',ACN:'Consulting and IT services',MU:'Memory chips'};
-function xTmItems(d,mode){const top=(d.top||[]).filter(c=>c.wt>0),k=xRk();
-  const sk=x=>x?XYSEC[x]||x:'',R=c=>c.r?c.r[k]:null;
-  if(mode==='stk')return top.slice().sort((a,b)=>b.wt-a.wt).slice(0,10).map(c=>({t:c.t,n:c.n||c.hn||'',w:c.wt,col:xSecCol(c.sec),gs:sk(c.sec),gi:c.ind||'',r:R(c),m:[c],kind:'stk',desc:XDESC[c.t]||[c.ind,XSEC[sk(c.sec)]||c.sec].filter(Boolean).join(' · ')}));
-  if(mode==='sec')return Object.entries(d.sec||{}).map(([kk,v])=>{const m=top.filter(c=>sk(c.sec)===kk);return {t:XSEC[kk]||kk,n:'',w:v,col:xSecCol(kk),gs:sk(kk),r:xGrpR(m,k),m,kind:'sec'}}).filter(x=>x.w>0.002).sort((a,b)=>b.w-a.w);
-  const agg={},asec={},un=[];top.forEach(c=>{if(c.ind){agg[c.ind]=(agg[c.ind]||0)+c.wt;asec[c.ind]=asec[c.ind]||c.sec}else un.push(c)});
-  /* holdings with no industry label: the big ones get their own tile under their company name; only the small remainder is lumped as Other holdings */
-  un.sort((a,b)=>b.wt-a.wt);let other=0,shown=0;
-  const out=Object.entries(agg).map(([kk,v])=>{const m=top.filter(c=>c.ind===kk);return {t:kk,n:'',w:v,col:xSecCol(asec[kk]),gs:sk(asec[kk]),gi:kk,r:xGrpR(m,k),m,kind:'ind',desc:XSEC[sk(asec[kk])]||''}});
-  un.forEach(c=>{if(c.wt>=0.02&&shown<6){out.push({t:c.hn||c.n||c.t,n:(c.hn||c.n)&&c.t?c.t:'',w:c.wt,col:xSecCol(c.sec),gs:sk(c.sec),r:R(c),m:[c],kind:'stk',desc:XDESC[c.t]||''});shown++}else other+=c.wt});
-  out.sort((a,b)=>b.w-a.w);if(other>0.005)out.push({t:'Other holdings',n:'',w:other,col:XNOSEC,r:null,m:[],kind:'oth'});return out}
+/* the same shares and returns as Under the hood, so a stock or industry reads the same on both */
+function xTmItems(d,mode){const k=xRk(),sk=x=>x?XYSEC[x]||x:'';
+  if(mode==='stk')return (d.top||[]).filter(c=>c.wt>0||c.pw).map(c=>({t:c.t||c.n||c.hn||'',n:c.t?c.n||c.hn||'':'',w:xinShare(c,k,d),gs:sk(c.sec),gi:c.ind||'',r:c.r?c.r[k]:null,m:[c],kind:'stk',desc:XDESC[c.t]||[c.ind,XSEC[sk(c.sec)]||c.sec].filter(Boolean).join(' · ')})).filter(x=>x.w>0).sort((a,b)=>b.w-a.w).slice(0,10);
+  return xinGroups(d,mode).map(x=>{const [,kind,...q]=x.id.split(':'),key=q.join(':'),sec=kind==='ind'?sk(x.G?x.G.s:x.m[0]&&x.m[0].sec):kind==='misc'?'':key;return {t:x.lbl,n:'',w:x.w,gs:sec,gi:kind==='ind'?key:'',r:x.G?(x.G.r?x.G.r[k]:null):xGrpR(x.m,k,d),m:x.m,kind,desc:kind==='ind'?XSEC[sec]||'':''}})}
 function xTmPaint(body,mode){const box=body.querySelector('.xftm');if(!box||!body._d)return;const d=body._d,k=xRk(),items=xTmItems(d,mode);
-  const fund=d.self&&d.self.r?d.self.r[k]:null;items.forEach(x=>{x.pts=x.r!=null?x.w*x.r*100:null});
+  /* the return on the front of this card */const own=XM.tab==='alt'?xFind(d.t):null,fund=own&&own.r&&own.r[k]!=null?own.r[k]:d.self&&d.self.r?d.self.r[k]:null;items.forEach(x=>{x.pts=x.r!=null?x.w*x.r*100:null});
   const ranked=items.filter(x=>x.pts!=null).sort((a,b)=>b.pts-a.pts);if(ranked[0])ranked[0].top=true;
   box._ctx={fund,mode,t:d.t,k};box._items=items;xTmPaintItems(box,items)}
 function xTmPaintItems(box,items){const W=box.clientWidth,H=box.clientHeight;if(!W||!H)return;const tw=items.reduce((a,x)=>a+x.w,0)||1;
   const tiles=xSquarify(items.map(x=>({c:x,a:x.w/tw*W*H})),0,0,W,H);
-  box.innerHTML=tiles.map(({c,x,y,w,h},i)=>{const pc=c.w*100,p1=pc.toFixed(1)+'%',lab=`${c.t}${c.n?' · '+c.n:''} · ${pc.toFixed(1)}%`,ix=items.indexOf(c);
-    const lw=c.t.split(' ').reduce((a,x)=>Math.max(a,x.length),0),bfs=Math.max(9,Math.min(13,(w-22)/(lw*0.68),(w-22)*2/(c.t.length*0.62))),bfs1=Math.min(13,(w-22)/(c.t.length*0.6));const inner=w>=110&&h>=54?`<b style="font-size:${bfs.toFixed(1)}px">${esc(c.t)}</b><i>${p1}</i>${c.n?`<span>${esc(c.n)}</span>`:''}`:w>=54&&h>=54&&bfs1>=9?`<b class="one" style="font-size:${bfs1.toFixed(1)}px">${esc(c.t)}</b><i>${p1}</i>`:w>=36&&h>=22?`<i style="font-size:${Math.max(10,Math.min(12.5,w/3.8)).toFixed(1)}px">${pc<10?p1:Math.round(pc)+'%'}</i>`:'';
-    return `<div class="xftile" data-tip="${esc(lab)}" data-i="${ix}"${c.gs?` data-gs="${esc(c.gs)}"`:''}${c.gi?` data-gi="${esc(c.gi)}"`:''} style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${Math.max(0,w-3).toFixed(1)}px;height:${Math.max(0,h-3).toFixed(1)}px;${w-3<22||h-3<18?'padding:0;':''}background:${c.col||XSCOL[i%XSCOL.length]}">${inner}</div>`}).join('')+'<div class="xftip" hidden></div>'}
+  box.innerHTML=tiles.map(({c,x,y,w,h},i)=>{const p1=xw(c.w),rt=c.r!=null?`<i>${xp(c.r)}</i>`:'',lab=`${c.t}${c.n?' · '+c.n:''} · ${p1}${c.r!=null?' · '+xp(c.r):''}`,ix=items.indexOf(c);
+    const lw=c.t.split(' ').reduce((a,x)=>Math.max(a,x.length),0),bfs=Math.max(9,Math.min(13,(w-22)/(lw*0.68),(w-22)*2/(c.t.length*0.62))),bfs1=Math.min(13,(w-22)/(c.t.length*0.6));const two=c.t.length*bfs*.62>w-22,inner=w>=110&&h>=54?`<b${two&&h<70?' class="one"':''} style="font-size:${bfs.toFixed(1)}px">${esc(c.t)}</b>${c.n&&h>=92?`<span>${esc(c.n)}</span>`:''}<i>${p1}</i>${h>=(two?84:68)?rt:''}`:w>=58&&h>=54&&bfs1>=9?`<b class="one" style="font-size:${bfs1.toFixed(1)}px">${esc(c.t)}</b><i>${p1}</i>${h>=68?rt:''}`:w>=48&&h>=24?`<i style="font-size:${Math.max(10,Math.min(12,w/5)).toFixed(1)}px">${p1}</i>${w>=60&&h>=48?rt.replace('<i>',`<i style="font-size:${Math.max(10,Math.min(12,w/5.6)).toFixed(1)}px">`):''}`:'';
+    return `<div class="xftile b-${xBucket(c.r)}" data-tip="${esc(lab)}" data-i="${ix}"${c.gs?` data-gs="${esc(c.gs)}"`:''}${c.gi?` data-gi="${esc(c.gi)}"`:''} style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${Math.max(0,w-3).toFixed(1)}px;height:${Math.max(0,h-3).toFixed(1)}px;${w-3<22||h-3<18?'padding:0;':''}">${inner}</div>`}).join('')+'<div class="xftip" hidden></div>'}
 function xTmTipHTML(box,c){const ctx=box._ctx||{},f=ctx.fund,pts=c.pts;const sym=c.kind==='stk'&&c.m&&c.m[0]?c.m[0].t:null;if(sym&&!XDESC[sym]&&XDS&&XDS[sym])c={...c,desc:XDS[sym]};
   const tag=c.top&&pts>0?'<span class="ftg up">Biggest driver</span>':c.r!=null&&f!=null?(c.r<f-0.005?'<span class="ftg dn">Held it back</span>':c.r>f+0.005?'<span class="ftg up">Pulled ahead</span>':'<span class="ftg">Kept pace</span>'):'';
   const per=XM.rng==='3Y'?' a year over 3Y':' over '+XM.rng;
@@ -3245,7 +3239,6 @@ const XGDESC={"technology":"Companies that make the chips, computers, software a
 const XSECC={technology:'#7D93B5',financial_services:'#6FA8A6',healthcare:'#A88AB8',consumer_cyclical:'#D3B77A',consumer_defensive:'#9DB07A',industrials:'#B9A58C',communication_services:'#8C9BD0',energy:'#C98B6B',utilities:'#7FA88E',realestate:'#C79AA6',basic_materials:'#B7A35E'};
 const XNOSEC='#A39E92';
 function xSecCol(s){if(!s)return XNOSEC;if(XSECC[s])return XSECC[s];if(XYSEC[s])return XSECC[XYSEC[s]];const k=Object.keys(XSEC).find(k=>XSEC[k]===s);return k?XSECC[k]:XNOSEC}
-const XSCOL=['var(--p1)','var(--p2)','var(--p3)','var(--p4)','var(--p5)','var(--p6)','var(--tyBd)','var(--tyCa)','var(--tyOt)','var(--tyEq)','var(--xd)','var(--xm)'];
 const XTHR={'1M':.08,'3M':.15,'6M':.25,'YTD':.4,'1Y':.4,'3Y':.25};
 const xw=v=>v==null?'—':(v*100).toFixed(v<0.1?2:1)+'%';
 const xRk=()=>XR.find(x=>x[1]===XM.rng)[2];
@@ -3264,7 +3257,7 @@ const XAGO={'1M':'a month ago','3M':'3 months ago','6M':'6 months ago','YTD':'on
 /* SEC-based files (src:'sec') carry each holding's real share at the start of every period (pw) */
 const xinSec=d=>!!(d&&d.src==='sec'&&!d.pf);
 const xinN=d=>d.top.filter(c=>c.wt>0).length;
-function xinShare(c,k){if(c.pw)return c.pw[k]||0;const d=XM.d,R0=d&&d.self&&d.self.r?d.self.r[k]:null,r0=c.r?c.r[k]:null;if(R0==null||r0==null)return c.wt;const f=k===5?x=>Math.pow(1+x,3)-1:x=>x;return c.wt*(1+f(R0))/(1+f(r0))}
+function xinShare(c,k,d=XM.d){if(c.pw)return c.pw[k]||0;const R0=d&&d.self&&d.self.r?d.self.r[k]:null,r0=c.r?c.r[k]:null;if(R0==null||r0==null)return c.wt;const f=k===5?x=>Math.pow(1+x,3)-1:x=>x;return c.wt*(1+f(R0))/(1+f(r0))}
 function xinTitle(){const d=XM.d,t=d.t,m=XM.tmMode||'stk';if(m==='ind')return d.pf?'Your portfolio by industry':`${esc(t)} by industry`;if(m==='sec')return d.pf?'Your portfolio by sector':`${esc(t)} by sector`;
   const tw=d.top.reduce((a,c)=>a+c.wt,0);return d.pf?`The ${xinN(d)} biggest holdings across your ETFs are ${xw(tw)} of the portfolio`:`Top ${xinN(d)} holdings are ${xw(tw)} of ${esc(t)}`}
 function xTmToggle(){const m=XM.tmMode||'stk';return `<div class="xseg xtmseg" role="group" aria-label="Map view">${[['stk','Stocks'],['sec','Sectors'],['ind','Industries']].map(([k,l])=>`<button type="button" data-xtmm="${k}" class="${m===k?'sel':''}" aria-pressed="${m===k}">${l}</button>`).join('')}</div>`}
@@ -3593,10 +3586,10 @@ function xinGroups(d,mode){const G=!d.pf&&XGRP[d.t];
   else if(tot<(mode==='sec'?0.98:0.995))out.push(mode==='sec'||sec.length?{id:'~g:misc:cash',lbl:'Other and cash',w:1-tot,m:[]}:{id:'~g:misc:out',lbl:`Outside the top ${xinN(d)}`,w:1-tot,m:[]});
   return out.filter(x=>x.w>0.0005)}
 /* a holding's weight inside its group at the start of a period; one that joined the top list since then is rolled back from today's share */
-function xGrpW(c,k){return c.pw&&c.pw[k]>0?c.pw[k]:xinShare({...c,pw:null},k)}
+function xGrpW(c,k,d){return c.pw&&c.pw[k]>0?c.pw[k]:xinShare({...c,pw:null},k,d)}
 /* a group's return over a period: its named holdings, weighted by their shares at the start of the period */
-function xGrpR(m,k){const f=k===5?x=>Math.pow(1+x,3)-1:x=>x,inv=k===5?x=>Math.pow(1+x,1/3)-1:x=>x;let sw=0,s=0;
-  for(const c of m||[]){const r=c.r?c.r[k]:null;if(r==null)continue;const w=xGrpW(c,k);if(!(w>0))continue;sw+=w;s+=w*f(r)}return sw>0?inv(s/sw):null}
+function xGrpR(m,k,d){const f=k===5?x=>Math.pow(1+x,3)-1:x=>x,inv=k===5?x=>Math.pow(1+x,1/3)-1:x=>x;let sw=0,s=0;
+  for(const c of m||[]){const r=c.r?c.r[k]:null;if(r==null)continue;const w=xGrpW(c,k,d);if(!(w>0))continue;sw+=w;s+=w*f(r)}return sw>0?inv(s/sw):null}
 /* a group's line: its named holdings grown from the start of the range picked, as one basket */
 function xGrpSeries(d,m){const s=d.self||{},k=xRk(),to=new Date(d.to+'T00:00:00Z');let st;
   if(XM.rng==='YTD')st=Date.UTC(to.getUTCFullYear()-1,11,31);else{const mo={'1M':1,'3M':3,'6M':6,'1Y':12,'3Y':36}[XM.rng];const x=new Date(to);x.setUTCMonth(x.getUTCMonth()-mo);st=+x}
