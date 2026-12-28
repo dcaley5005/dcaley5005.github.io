@@ -1293,10 +1293,13 @@ tr.xecho>td{background:var(--accentBg);transition:background .2s}
 .xbk-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:11px}
 .xfdesc{margin:0;font-size:14.5px;line-height:1.55;color:var(--ink);display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden;flex:none}
 .xfdesc[hidden]{display:none}
-.xbk-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+/* the short facts take only the room they need, so the category name shows in full; in a narrow card it gets its own line */
+.xbk-body{container-type:inline-size}.xbk-facts{display:flex;flex-wrap:wrap;gap:6px}
 .xbk-facts div{background:var(--panel);border-radius:8px;padding:6px 9px;display:flex;flex-direction:column;min-width:0}
 .xbk-facts span{font-size:11px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
 .xbk-facts b{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xbk-facts .cat{flex:1 1 0}.xbk-facts .cat b{white-space:normal}
+@container (max-width:400px){.xbk-facts div{flex:1 1 auto}.xbk-facts .cat{flex:1 0 100%;flex-direction:row;align-items:baseline;gap:10px;box-sizing:border-box}}
 .xseg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}
 .xseg button{flex:1;border:0;background:transparent;color:var(--ink2);font:600 13.5px "IBM Plex Sans",sans-serif;padding:7px 4px;border-radius:8px;cursor:pointer}
 .xseg button.sel{background:var(--panel2);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.25)}
@@ -2987,7 +2990,7 @@ function xFaceX(){return `<button type="button" class="xfacex" data-xpopx="1" ar
 function xBackHTML(c){return `${xFaceX()}<button type="button" class="xgoback" data-xflip="1" aria-label="Back to returns and risk for ${esc(c.t)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg><span>Go back</span></button><div class="xbk-body" data-er="${c.er!=null?c.er:''}"><p class="xbk-load">Loading the holdings…</p></div>`}
 function xBackFill(card){xDescLoad();const body=card.querySelector('.xbk-body');if(!body||body.dataset.done)return;body.dataset.done='1';const t=card.dataset.xc;
   Promise.all([xinLoad(t),xGrpLoad(t)]).then(([d])=>{const top=(d.top||[]).filter(c=>c.wt>0).sort((a,b)=>b.wt-a.wt),f=d.f||{};
-    const fact=(k,v)=>v==null||v===''?'':`<div><span>${k}</span><b title="${esc(String(v))}">${esc(String(v))}</b></div>`;
+    const fact=(k,v)=>v==null||v===''?'':`<div${k==='Category'?' class="cat"':''}><span>${k}</span><b title="${esc(String(v))}">${esc(String(v))}</b></div>`;
     const ser=d.self&&d.self.er!=null?d.self.er:(body.dataset.er!==''?+body.dataset.er:null);
     body.innerHTML=`<div class="xch"><div><b>${esc(d.t)}</b><span class="nm">${esc(d.n||NAMES[d.t]||'')}</span></div></div>
     <div class="xbk-facts">${fact('Holdings',top.length?top.length+' stocks':null)}${fact('Fee',ser!=null?fmtER(ser):null)}${fact('Assets',f.aum?xMoney(f.aum):null)}${fact('Category',f.cat)}</div>
