@@ -1030,6 +1030,11 @@ header.top{display:none!important}
   #xPopDock .xface.fr .xfdesc:not(.open)+.xmore{align-self:flex-end;height:21px;margin-top:-29px;padding-left:34px;line-height:21px;text-decoration:none;font-weight:600;color:var(--ink);background:linear-gradient(90deg,transparent,var(--panel2) 26px)}#xPopDock .xface.fr .xfdesc.open+.xmore{margin-top:-4px}
   #xPopDock .xface.fr .xbdg{gap:4px;margin:0}#xPopDock .xface.fr .xbdg p{font-size:14px;line-height:1.35}#xPopDock .xface.fr .xacts{margin-top:2px}#xPopDock .xface.fr .xacts>*{height:46px!important}#xPopDock .xface.fr .xspark{flex:1 1 auto!important}}
 @media (max-width:700px) and (max-height:690px){#xPopDock .xface.fr{--ln:2}}@media (max-width:700px) and (max-height:565px){#xPopDock .xface.fr{--ln:1}}
+/* phones: the page runs edge to edge in one color. Safari fills the strip beside a folded Duo's page with the page color, so it blends in */
+@media (max-width:700px){:root{--rp:12px}body{background:var(--panel)}.wrap{padding-inline:0!important;padding-top:0!important}.panel.builder{border:0;border-radius:0;box-shadow:none}#builder .bheadwrap{border-bottom-color:transparent}
+  #bBody{padding-right:var(--rp)!important}.pfacts{width:calc(100vw - 48px - var(--rp))}#bTable tr.pfrow .tkchip.lg.pfn{max-width:min(150px,calc(100vw - 272px - var(--rp)));padding-right:0;font-size:14.5px!important;letter-spacing:-.02em}}
+/* beside that strip the page needs less of a margin of its own */
+@media (max-width:400px) and (device-width:466px){:root{--rp:4px}}
 /* foldables and small tablets: the shapes and the two picks sit in one row under the chart */
 @media (min-width:701px) and (max-width:1000px){.xphk{display:block;margin-top:12px}
   .xphk .xkey{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:8px;margin:0;padding:0;border:0}
