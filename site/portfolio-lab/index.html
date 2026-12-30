@@ -1024,6 +1024,12 @@ header.top{display:none!important}
 @media (min-width:440px) and (max-width:700px) and (max-height:690px){#xmBody .xfig{grid-template:"t b" "q b" "c c" "l l"/minmax(0,1fr) auto;padding:10px 12px}.xfig>.xfigt{font-size:14.5px;white-space:nowrap}.xphq{font-size:13px}
   .xphbm{align-self:center;min-height:44px;margin:0;padding:0 11px;gap:8px}.xphbm strong,.xphbm em{display:none}.xlgd.xphc{margin-top:8px;gap:6px}.xphc .xlgr{min-height:32px}}
 @media (max-width:700px) and (max-height:620px){.xmh{padding:9px 16px;row-gap:7px}#xmClose{top:10px;width:36px;height:36px;min-width:36px;min-height:36px}.xmhr{margin-top:0}.xmhr .xtab{min-height:36px;height:36px}#xmBody{padding:10px 16px 12px}}
+@media (max-width:700px){#xPopDock .xface.fr .xfdesc.open{display:block;-webkit-line-clamp:unset}}
+/* short phones (a folded Duo gives a page 382x579): the whole ETF card fits. The description is cut to a few lines, with More on the end of the last one, and the chart takes the room left */
+@media (max-width:700px) and (max-height:740px){#xPopDock .xface.fr{--ln:4;gap:8px!important;padding:13px 14px 14px!important}#xPopDock .xface.fr .xfdesc:not(.open){-webkit-line-clamp:var(--ln);min-height:0;line-height:21px}
+  #xPopDock .xface.fr .xfdesc:not(.open)+.xmore{align-self:flex-end;height:21px;margin-top:-29px;padding-left:34px;line-height:21px;text-decoration:none;font-weight:600;color:var(--ink);background:linear-gradient(90deg,transparent,var(--panel2) 26px)}#xPopDock .xface.fr .xfdesc.open+.xmore{margin-top:-4px}
+  #xPopDock .xface.fr .xbdg{gap:4px;margin:0}#xPopDock .xface.fr .xbdg p{font-size:14px;line-height:1.35}#xPopDock .xface.fr .xacts{margin-top:2px}#xPopDock .xface.fr .xacts>*{height:46px!important}#xPopDock .xface.fr .xspark{flex:1 1 auto!important}}
+@media (max-width:700px) and (max-height:690px){#xPopDock .xface.fr{--ln:2}}@media (max-width:700px) and (max-height:565px){#xPopDock .xface.fr{--ln:1}}
 /* foldables and small tablets: the shapes and the two picks sit in one row under the chart */
 @media (min-width:701px) and (max-width:1000px){.xphk{display:block;margin-top:12px}
   .xphk .xkey{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:8px;margin:0;padding:0;border:0}
